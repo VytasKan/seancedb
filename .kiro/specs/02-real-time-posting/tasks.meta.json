@@ -1,0 +1,264 @@
+{
+  "pbtResults": {
+    "2.1 Write property test for rate-limit boundary (Property 2)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089823356
+    },
+    "3.1 Write property test for no-duplicate broadcast (Property 1)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089925325
+    },
+    "3.2 Write property test for presence consistency (Property 3)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796090268825
+    },
+    "5.1 Write property test for WebSocket auth gate (Property 5)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796090763015
+    }
+  },
+  "executionHistory": {
+    "1.1 Write unit tests for schema additions": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729540
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089733905
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089788906
+      }
+    ],
+    "2.1 Write property test for rate-limit boundary (Property 2)": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729579
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089790897
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090316542
+      }
+    ],
+    "2.2 Write unit tests for rate-limiter edge cases": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729644
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089792708
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090318322
+      }
+    ],
+    "3.1 Write property test for no-duplicate broadcast (Property 1)": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729689
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089794511
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090320219
+      }
+    ],
+    "3.2 Write property test for presence consistency (Property 3)": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729734
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089796224
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090322027
+      }
+    ],
+    "3.3 Write unit tests for broadcast module": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729779
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089797931
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090323831
+      }
+    ],
+    "4. Checkpoint — schema, rate limiter, and broadcast core complete": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729814
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090325905
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090365039
+      }
+    ],
+    "5.1 Write property test for WebSocket auth gate (Property 5)": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729850
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090367261
+      }
+    ],
+    "5.2 Write unit tests for WebSocket upgrade handler": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729884
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090369168
+      }
+    ],
+    "6.1 Write unit tests for the posts route": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729923
+      }
+    ],
+    "7. Checkpoint — server-side implementation complete": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089729959
+      }
+    ],
+    "8.1 Write unit tests for `useBoardSocket` reducer": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089730014
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090371004
+      }
+    ],
+    "9. Implement `ui/src/pages/BoardView.tsx`": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089730051
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090372713
+      }
+    ],
+    "10. Implement `ui/src/components/CandelitFeed.tsx`": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089730097
+      },
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090374686
+      }
+    ],
+    "11.1 Write unit tests for `parseTerminalInput`": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089730138
+      }
+    ],
+    "12. Write property-based tests for `last_activity_at` monotonicity (Property 4)": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089730174
+      }
+    ],
+    "13. Write integration tests in `tests/real-time-posting/integration.test.ts`": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089730213
+      }
+    ],
+    "14. Final checkpoint — all tests pass": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089730249
+      }
+    ],
+    "1. Extend `server/db/schema.ts` with `posts` table and activity trigger": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796089788947
+      }
+    ],
+    "2. Implement `server/realtime/rate-limiter.ts`": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090318362
+      }
+    ],
+    "3. Implement `server/realtime/broadcast.ts`": [
+      {
+        "executionId": "e000d38b-0965-4a1f-b075-b00c87a88f0e",
+        "chatSessionId": "sess_034489d4-7848-431f-855e-3dfe5efc359e",
+        "timestamp": 1796090323880
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "seancedb",
+  "version": "0.1.0",
+  "displayName": "SéanceDB",
+  "description": "A haunted BBS/IRC revival for collaborative storytelling. Create themed boards, post story fragments in real time, and let AI mediums continue the narrative.",
+  "author": "vytas",
+  "tags": ["storytelling", "ai", "collaborative", "horror", "hackathon"],
+  "agents": ["agents/medium-agent.json"],
+  "skills": ["skills/medium-rules"],
+  "ui": {
+    "entry": "ui/dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/seancedb",
+        "label": "SéanceDB",
+        "icon": "Flame"
+      }
+    ],
+    "sidebar": {
+      "section": "Apps",
+      "order": 10
+    }
+  },
+  "backend": {
+    "entryPoint": "server/index.ts",
+    "port": "auto",
+    "healthCheck": "/health",
+    "routes": "/api/apps/seancedb",
+    "type": "node"
+  },
+  "permissions": {
+    "api": ["/api/status"],
+    "events": ["notification"],
+    "storage": true,
+    "network": true
+  },
+  "setup": {
+    "onInstall": "cd ui && npm install && npm run build",
+    "onUpdate": "cd ui && npm install && npm run build"
+  },
+  "platform": {
+    "os": ["macos", "linux"]
+  }
+}

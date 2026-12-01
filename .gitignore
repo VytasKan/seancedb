@@ -1,0 +1,34 @@
+# Environment — never commit secrets
+.env
+
+# Minted tokens and deployment output
+*.token
+deploy-output.txt
+
+# Node
+node_modules/
+server/node_modules/
+ui/node_modules/
+
+# Build output
+dist/
+server/dist/
+ui/dist/
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Note: /.kiro is intentionally NOT listed here.
+# It must remain committed for the hackathon submission.

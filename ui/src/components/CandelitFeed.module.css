@@ -1,0 +1,47 @@
+/* Typewriter animation for medium posts.
+   Uses steps() to reveal characters progressively left-to-right.
+   The element must have a fixed width matching its content, so we
+   animate max-width from 0 to 100% with steps tied to the character
+   count via a CSS custom property --char-count. */
+
+@keyframes typewriter-reveal {
+  from {
+    max-width: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    max-width: 100%;
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes medium-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.04); }
+}
+
+.mediumContent {
+  display: inline-block;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: typewriter-reveal calc(var(--char-count, 40) * 40ms) steps(var(--char-count, 40), end) forwards;
+}
+
+.mediumContent::after {
+  content: '|';
+  margin-left: 1px;
+  animation: cursor-blink 0.7s step-end infinite;
+  /* Hide the cursor once the text is fully revealed */
+  animation-delay: calc(var(--char-count, 40) * 40ms);
+}
+
+.channelingIndicator {
+  display: inline-block;
+  animation: medium-pulse 1.8s ease-in-out infinite;
+}

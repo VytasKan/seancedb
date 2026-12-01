@@ -1,0 +1,402 @@
+{
+  "pbtResults": {
+    "8.1 P1 — Session mint produces distinct IDs (`session-mint.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796088992605
+    },
+    "8.2 P2 — Session retrieval round-trip (`session-round-trip.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089018345
+    },
+    "8.3 P3 — Unauthorized token returns 401 (`session-auth.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089043898
+    },
+    "8.4 P4 — Valid handle update reflected in reads (`handle-update.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089069833
+    },
+    "8.5 P5 — Invalid handles rejected without mutation (`handle-validation.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089403101
+    },
+    "8.6 P6 — `requireSession` blocks unauthenticated writes (`middleware.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089436794
+    },
+    "8.7 P7 & P8 — Schema idempotency and handle non-uniqueness (`schema.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796089473353
+    }
+  },
+  "executionHistory": {
+    "1.1 Add sessions DDL and `Session` interface": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083735903
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083738875
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084411794
+      }
+    ],
+    "1.2 Implement `insertSession`, `getSessionById`, `updateSessionHandle`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083735954
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084413935
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084437516
+      }
+    ],
+    "1.3 Write unit tests for session query helpers (`server/db/sessions.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736003
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084439936
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084583706
+      }
+    ],
+    "2.1 Implement `resolveSession` and `requireSession`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736053
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084441918
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084586102
+      }
+    ],
+    "2.2 Write unit tests for session middleware (`server/lib/session-middleware.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736104
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084588718
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084953457
+      }
+    ],
+    "3.1 Implement `POST /api/sessions`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736153
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084591119
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084955709
+      }
+    ],
+    "3.2 Implement `GET /api/sessions/me` and `PATCH /api/sessions/me`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736203
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084959657
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085028899
+      }
+    ],
+    "3.3 Write unit tests for session routes (`server/routes/sessions.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736251
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085031209
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085079292
+      }
+    ],
+    "4. Checkpoint — Ensure all server-side tests pass": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736292
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085081534
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085097010
+      }
+    ],
+    "5. Create `ui/src/lib/useSession.ts`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736335
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085099358
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085149171
+      }
+    ],
+    "6. Create `ui/src/components/HandleEditor.tsx`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736372
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085101651
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085151017
+      }
+    ],
+    "7. Checkpoint — Ensure UI compiles without TypeScript errors": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736425
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085453873
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085513731
+      }
+    ],
+    "8.1 P1 — Session mint produces distinct IDs (`session-mint.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736469
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085516147
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089479866
+      }
+    ],
+    "8.2 P2 — Session retrieval round-trip (`session-round-trip.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736506
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085518240
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089481658
+      }
+    ],
+    "8.3 P3 — Unauthorized token returns 401 (`session-auth.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736554
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085521913
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089483694
+      }
+    ],
+    "8.4 P4 — Valid handle update reflected in reads (`handle-update.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736588
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085523798
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089485728
+      }
+    ],
+    "8.5 P5 — Invalid handles rejected without mutation (`handle-validation.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736637
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085525761
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089487735
+      }
+    ],
+    "8.6 P6 — `requireSession` blocks unauthenticated writes (`middleware.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736673
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085527680
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089489729
+      }
+    ],
+    "8.7 P7 & P8 — Schema idempotency and handle non-uniqueness (`schema.test.ts`)": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736719
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085529779
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089492369
+      }
+    ],
+    "9. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796083736755
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089494485
+      },
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089511933
+      }
+    ],
+    "1. Add sessions table DDL and typed query helpers to `server/db/schema.ts`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084583759
+      }
+    ],
+    "2. Create `server/lib/session-middleware.ts`": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796084953513
+      }
+    ],
+    "3. Create `server/routes/sessions.ts` with all three session endpoints": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796085079333
+      }
+    ],
+    "8. Write property-based tests in `tests/user-session/` using fast-check": [
+      {
+        "executionId": "c25a9482-6c80-4dd0-bca4-8eb10dc05aa1",
+        "chatSessionId": "sess_7767afd6-b9e5-490f-bcc2-65179e4dcf53",
+        "timestamp": 1796089492410
+      }
+    ]
+  }
+}
