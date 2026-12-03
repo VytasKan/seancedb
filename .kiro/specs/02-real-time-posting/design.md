@@ -2,7 +2,7 @@
 
 ## Overview
 
-Real-time posting is the live communication layer of SéanceDB. It owns the `posts` SQLite table, the HTTP endpoint that accepts story fragments, the WebSocket infrastructure that pushes events to all board participants, the in-memory rate limiter, and the two React views (Candlelit and Terminal) that render the live feed.
+Real-time posting is the live communication layer of SeanceDB. It owns the `posts` SQLite table, the HTTP endpoint that accepts story fragments, the WebSocket infrastructure that pushes events to all board participants, the in-memory rate limiter, and the two React views (Candlelit and Terminal) that render the live feed.
 
 This spec depends on `01-board-management` for the `boards` table and slug resolution, on `04-user-session` for the session authentication middleware, and is consumed by `03-ai-medium` for the `broadcastMediumChanneling()` function it exports.
 
@@ -536,3 +536,36 @@ Each test is tagged:
 - WebSocket connection with a valid session: socket registered, `PRESENCE_UPDATE` emitted with correct handle.
 - WebSocket disconnection: socket removed, updated `PRESENCE_UPDATE` emitted.
 - Rate-limit integration: 5 posts succeed, 6th returns 429, Medium mock not called on the 6th.
+
+## Amendment A: Kiro Crew hosting (Server-Sent Events transport)
+
+See requirements Amendment A. The gateway proxy cannot carry WebSockets, so the UI receives board events over SSE.
+
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant Gateway as Kiro Crew gateway
+    participant sse as server/realtime/sse.ts
+    participant broadcast as server/realtime/broadcast.ts
+    Browser->>Gateway: GET /apps/seancedb/api/boards/:slug/events (X-Seance-Session)
+    Gateway->>sse: GET /api/boards/:slug/events (signed)
+    sse->>broadcast: registerSocket(boardId, subscriber, session)
+    broadcast-->>Browser: data: {"type":"PRESENCE_UPDATE",...}
+    loop every 25s
+        sse-->>Browser: : keep-alive
+    end
+    Browser--xsse: disconnect
+    sse->>broadcast: unregisterSocket(subscriber)
+```
+
+| File | Change |
+|---|---|
+| `server/realtime/broadcast.ts` | Rooms hold a `Subscriber` (`{ send(data: string): void }`) instead of a concrete `WebSocket`. A `ws` WebSocket satisfies the interface, so existing callers and tests are unchanged. |
+| `server/realtime/sse.ts` | `makeEventsRouter(db, requireSession)` mounts `GET /boards/:slug/events`. It wraps the response in a `Subscriber` whose `send` writes `data: <json>\n\n`, registers it, starts a 25 s keep-alive timer, and unregisters on `close`. |
+| `ui/src/lib/useBoardSocket.ts` | Opens the stream with `fetch`, parses `data:` frames, and dispatches them into the existing reducer. Reconnects with exponential backoff (1 s doubling to 15 s). The hook name and return shape are unchanged. |
+
+### Property 6: SSE auth gate
+
+*For any* request to `/api/boards/:slug/events` without a valid session token, the server SHALL respond 401 and `registerSocket` SHALL never be called.
+
+Tests: `server/realtime/sse.test.ts` covers the 401 and 404 paths, frame format, keep-alive interval, and unregistering on disconnect.

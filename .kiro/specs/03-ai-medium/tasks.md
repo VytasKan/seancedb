@@ -6,7 +6,7 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
 
 ## Tasks
 
-- [ ] 1. Implement `server/medium/truncate.ts`
+- [x] 1. Implement `server/medium/truncate.ts`
   - Create `truncateToSentence(text: string, maxChars: number): string` as a pure function with no imports from other project modules
   - Return `text` unchanged when `text.length <= maxChars`
   - When over limit, scan backwards from index `maxChars - 1` for the last `.`, `!`, or `?` and return the substring up to and including that character
@@ -15,11 +15,11 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
   - Colocate unit tests in `server/medium/truncate.test.ts` covering: strings at boundary (600 chars), strings under limit, no sentence boundary, no word boundary, empty string
   - _Requirements: 2.3_
 
-  - [ ]\* 1.1 Write unit tests for `truncateToSentence`
+  - [x] 1.1 Write unit tests for `truncateToSentence`
     - Cover the five cases listed above in `server/medium/truncate.test.ts`
     - _Requirements: 2.3_
 
-  - [ ]\* 1.2 Write property tests for `truncateToSentence` (Properties 5 & 6)
+  - [x] 1.2 Write property tests for `truncateToSentence` (Properties 5 & 6)
     - **Property 5: Output length is always ≤ 600 characters**
     - **Validates: Requirements 2.3**
     - **Property 6: Sentence truncation preserves a valid prefix**
@@ -27,7 +27,7 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
     - Use `fc.string({ minLength: 1, maxLength: 1200 })` for P5 and `fc.string({ minLength: 601, maxLength: 2000 })` for P6
     - Place in `tests/ai-medium/truncate.test.ts`
 
-- [ ] 2. Implement `server/medium/prompt.ts`
+- [x] 2. Implement `server/medium/prompt.ts`
   - Define `MEDIUM_RULES` as a hardcoded string constant (never read from disk or user input) containing the six rules verbatim from the design
   - Implement `assemblePrompt(board: Board, recentPosts: Post[]): { system: string; user: string }`
   - System message: `MEDIUM_RULES` + persona, theme, title, and length instruction exactly as shown in the design
@@ -35,12 +35,12 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
   - Export `MEDIUM_RULES` as a named export so property tests can verify its presence verbatim
   - _Requirements: 2.1, 2.2, 3.1, 3.2, 3.3_
 
-  - [ ]\* 2.1 Write unit tests for `assemblePrompt`
+  - [x] 2.1 Write unit tests for `assemblePrompt`
     - Cover: `MEDIUM_RULES` present in system message, correct board fields, post count capped at 12, chronological order, empty-posts case
     - Colocate in `server/medium/prompt.test.ts`
     - _Requirements: 2.1, 2.2_
 
-  - [ ]\* 2.2 Write property tests for `assemblePrompt` (Properties 7 & 9)
+  - [x] 2.2 Write property tests for `assemblePrompt` (Properties 7 & 9)
     - **Property 7: Medium Rules are invariant under any board configuration**
     - **Validates: Requirements 2.1, 3.1, 3.2, 3.3**
     - **Property 9: Prompt includes board context and at most 12 posts**
@@ -48,7 +48,7 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
     - Use `fc.record({ title: fc.string(), theme_prompt: fc.string(), medium_persona: fc.string() })` for P7 and `fc.array(fc.record(...), { minLength: 0, maxLength: 50 })` for P9
     - Place in `tests/ai-medium/prompt.test.ts`
 
-- [ ] 3. Implement `server/medium/agent.ts`
+- [x] 3. Implement `server/medium/agent.ts`
   - Implement `callAgent(prompt: { system: string; user: string }): Promise<string | null>`
   - Wrap the Kiro Crew agent API call (`crewAgentCall('medium-agent', prompt, { signal })`) using `AbortController` with a 30-second timeout via `Promise.race` or `setTimeout`
   - Return `null` on timeout (`AbortError`), any other thrown error, or empty/whitespace-only response
@@ -56,18 +56,18 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
   - Clear the timeout in a `finally` block
   - _Requirements: 5.1, 6.1, 6.2_
 
-- [ ] 4. Create `agents/medium-agent.json`
+- [x] 4. Create `agents/medium-agent.json`
   - Define the Kiro Crew agent manifest with fields: `name`, `description`, `skills`, `systemPrompt`, and `timeout`
   - Set `name` to `"medium-agent"`, `description` to match the design, `skills` to `["spirits-voice"]`, `timeout` to `30`
   - Embed the `MEDIUM_RULES` text plus persona placeholder instructions in `systemPrompt` — no API keys, no hard-coded model names
   - _Requirements: 6.1, 6.2_
 
-- [ ] 5. Checkpoint — verify modules compile and unit tests pass
+- [x] 5. Checkpoint — verify modules compile and unit tests pass
   - Ensure `truncate.ts`, `prompt.ts`, and `agent.ts` compile without TypeScript errors
   - Ensure all colocated unit tests pass (`server/medium/*.test.ts`)
   - Ask the user if any questions arise before proceeding.
 
-- [ ] 6. Implement `server/medium/orchestrator.ts`
+- [x] 6. Implement `server/medium/orchestrator.ts`
   - Declare module-level singletons: `activeBoardIds: Set<string>` and `lastTriggerAt: Map<string, number>` with `PACING_INTERVAL_MS = 30_000`
   - Export `triggerMedium(boardId: string, post: Post): void` — synchronous signature, internally `async`; all errors caught; never throws to caller
   - Implement the full 11-step decision sequence from the design:
@@ -85,12 +85,12 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
   - Wire imports from `./prompt`, `./agent`, `./truncate`, `server/db/schema`, `server/realtime/broadcast`
   - _Requirements: 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3.4, 4.1, 4.2, 5.1, 5.2_
 
-  - [ ]\* 6.1 Write unit tests for orchestrator logic
+  - [x] 6.1 Write unit tests for orchestrator logic
     - Cover: concurrency lock drop (second call while first is active), pacing skip, summon bypasses pacing, `...` post bypasses pacing, failure modes (null response, thrown error) produce no DB insert
     - Colocate in `server/medium/orchestrator.test.ts`
     - _Requirements: 1.2, 1.3, 5.1_
 
-  - [ ]\* 6.2 Write property tests for orchestrator logic (Properties 1–4 & 8)
+  - [x] 6.2 Write property tests for orchestrator logic (Properties 1–4 & 8)
     - **Property 1: Trigger decision correctness**
     - **Validates: Requirements 1.2, 1.3**
     - **Property 2: Pacing prevents back-to-back agent calls**
@@ -103,13 +103,13 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
     - **Validates: Requirements 3.4**
     - Place in `tests/ai-medium/orchestrator.test.ts`; use fast-check arbitraries from the design's Testing Strategy table
 
-- [ ] 7. Wire `triggerMedium` into the Post Route
+- [x] 7. Wire `triggerMedium` into the Post Route
   - In `server/routes/boards.ts`, import `triggerMedium` from `server/medium/orchestrator`
   - After `insertPost` succeeds and the HTTP `201` response is sent, call `triggerMedium(boardId, post)` as a fire-and-forget (no `await`)
   - Pass the `summon` flag from the request body through to the `Post` object before the call
   - _Requirements: 1.1_
 
-- [ ] 8. Write integration tests in `tests/ai-medium/integration.test.ts`
+- [x] 8. Write integration tests in `tests/ai-medium/integration.test.ts`
   - Use an in-memory SQLite instance; mock `callAgent` and broadcast modules
   - Cover the five scenarios from the design's Testing Strategy:
     1. Full trigger flow — mocked agent returns valid text: assert `POST_CREATED` broadcast and DB row inserted with `author_type = 'medium'`
@@ -119,7 +119,7 @@ Implement the AI Medium narrative engine in four TypeScript server modules (`ser
     5. Board-creation opening post failure (agent throws): `server/routes/boards.ts` still returns `201` with `opening_post: null`
   - _Requirements: 1.1, 1.2, 1.3, 3.4, 4.1, 4.2, 5.1, 5.3_
 
-- [ ] 9. Final checkpoint — full test suite passes
+- [x] 9. Final checkpoint — full test suite passes
   - Run all tests: `server/medium/*.test.ts`, `tests/ai-medium/*.test.ts`
   - Ensure TypeScript compilation is clean across all new files
   - Ask the user if any questions arise before marking complete.

@@ -1,0 +1,340 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for last_activity_at ≥ created_at (Property 7)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265081631
+    },
+    "4.1 Write property test for validation rejects out-of-range inputs (Property 2)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265181600
+    },
+    "4.2 Write property test for slug uniqueness (Property 1)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265185183
+    },
+    "10.2 Write property test for board list ordering (Property 4)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265375162
+    },
+    "10.1 Write property test for board list includes all required fields (Property 3)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265339005
+    },
+    "10.3 Write property test for post window cap (Property 5)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796265340495
+    }
+  },
+  "executionHistory": {
+    "1. Create the boards SQLite schema module": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803341
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264807515
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264899952
+      }
+    ],
+    "2.1 Write property test for idempotent schema initialization (Property 6)": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803390
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264903993
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265088073
+      }
+    ],
+    "2.2 Write property test for last_activity_at ≥ created_at (Property 7)": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803432
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264904798
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265088859
+      }
+    ],
+    "2.3 Write unit tests for schema module edge cases": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803496
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264905125
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265089142
+      }
+    ],
+    "3. Implement the boards REST route handler": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803537
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265091280
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265158806
+      }
+    ],
+    "4.1 Write property test for validation rejects out-of-range inputs (Property 2)": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803569
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265160996
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265192029
+      }
+    ],
+    "4.2 Write property test for slug uniqueness (Property 1)": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803603
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265161777
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265192843
+      }
+    ],
+    "4.3 Write unit tests for the route handler": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803640
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265162044
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265193059
+      }
+    ],
+    "5. Checkpoint — Ensure all server-side tests pass": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803682
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265195169
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265229435
+      }
+    ],
+    "6. Implement the useBoards data-fetching hooks": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803723
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265232221
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265269133
+      }
+    ],
+    "7. Implement the BoardCard presentational component": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803756
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265232487
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265269615
+      }
+    ],
+    "8. Implement the Lobby page": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803795
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265271715
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265308276
+      }
+    ],
+    "9. Implement the BoardView page": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803828
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265272273
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265308754
+      }
+    ],
+    "10.1 Write property test for board list includes all required fields (Property 3)": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803865
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265310813
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265381659
+      }
+    ],
+    "10.2 Write property test for board list ordering (Property 4)": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803898
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265311640
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265382461
+      }
+    ],
+    "10.3 Write property test for post window cap (Property 5)": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803944
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265312226
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265382969
+      }
+    ],
+    "11. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796264803987
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265384863
+      },
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265412913
+      }
+    ],
+    "2. Write property and unit tests for the schema module": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265089200
+      }
+    ],
+    "4. Write property and unit tests for the boards route": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265193141
+      }
+    ],
+    "10. Write property and unit tests for board list and detail endpoints": [
+      {
+        "executionId": "f46cd681-6550-4640-a1a4-1c232db06e80",
+        "chatSessionId": "sess_f3866398-c4f7-4d16-b46c-3addab265910",
+        "timestamp": 1796265383015
+      }
+    ]
+  }
+}

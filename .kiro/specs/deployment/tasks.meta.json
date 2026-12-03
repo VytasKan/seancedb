@@ -1,0 +1,288 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create `.env.example` and `.gitignore` entries": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704327
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272708092
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272720513
+      }
+    ],
+    "2.1 Write the Compose file with `gateway` service, variable-substituted image, container name, restart policy, port binding, volume mount, and `env_file` reference": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704421
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272722567
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796274041326
+      }
+    ],
+    "2.2 Write a smoke-test script `scripts/test-compose.sh` that verifies the Compose file renders with `docker compose config --quiet` and that the volume is marked external": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704467
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796274045398
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300076667
+      }
+    ],
+    "3.1 Add script header: `#!/usr/bin/env bash`, `set -euo pipefail`, source `.env` if present": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704508
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272723178
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796274041639
+      }
+    ],
+    "3.2 Implement env validation: iterate required variables (`SEANCEDB_IMAGE_TAG`, `SEANCEDB_ADMIN_EMAIL`, `SEANCEDB_ADMIN_PASSWORD`), exit 2 with the name of the first missing variable": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704551
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796274045443
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300077757
+      }
+    ],
+    "3.3 Implement Docker detection and installation": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704593
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300078186
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300102612
+      }
+    ],
+    "3.4 Implement host port availability check": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704628
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300102960
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300504511
+      }
+    ],
+    "4.1 Implement named volume creation": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704667
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300504827
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300518443
+      }
+    ],
+    "4.2 Implement idempotent container start": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704702
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300518761
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300542655
+      }
+    ],
+    "4.3 Implement health check polling loop": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704737
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300542974
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300562278
+      }
+    ],
+    "5.1 Implement first-run token minting": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704776
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300562780
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300599470
+      }
+    ],
+    "5.2 Implement structured deployment summary": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704807
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300599791
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300627893
+      }
+    ],
+    "6. Checkpoint -- verify shell script correctness": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704843
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300630976
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300891612
+      }
+    ],
+    "7. Create `scripts/deploy-vps.md` -- non-Docker runbook": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704878
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300891703
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300941223
+      }
+    ],
+    "8. Final checkpoint -- review all deliverables": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796272704918
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300941831
+      },
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300973578
+      }
+    ],
+    "2. Create `scripts/docker-compose.yaml`": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300076750
+      }
+    ],
+    "3. Create `scripts/deploy-docker.sh` -- env validation, Docker detection, port check": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300504552
+      }
+    ],
+    "4. Create `scripts/deploy-docker.sh` -- volume, container lifecycle, and health check": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300562310
+      }
+    ],
+    "5. Create `scripts/deploy-docker.sh` -- token minting and structured summary": [
+      {
+        "executionId": "76ee07f3-7e6c-4577-b059-41d028031680",
+        "chatSessionId": "sess_9f20bc15-4f64-4f86-816c-f6ebc34890f8",
+        "timestamp": 1796300627925
+      }
+    ]
+  }
+}

@@ -21,16 +21,19 @@ declare global {
 // ---------------------------------------------------------------------------
 
 /**
- * Reads the session token from the `seance_session` cookie first, then falls
- * back to the `X-Session-Token` request header. Returns the matching Session
+ * Reads the session token from the `seance_session` cookie first, then the
+ * `X-Seance-Session` header, then the `X-Session-Token` header. Returns the matching Session
  * row, or null if the token is absent or unrecognised.
  */
 export async function resolveSession(
   req: Request,
   db: Database.Database,
 ): Promise<Session | null> {
+  // `X-Seance-Session` is what the UI sends inside Kiro Crew: the gateway proxy
+  // strips `Cookie` and `X-Session-Token` (04-user-session Amendment A).
   const token: string | undefined =
     (req.cookies as Record<string, string | undefined>)['seance_session'] ??
+    (req.headers['x-seance-session'] as string | undefined) ??
     (req.headers['x-session-token'] as string | undefined);
 
   if (!token) return null;

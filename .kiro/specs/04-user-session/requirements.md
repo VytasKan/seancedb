@@ -25,7 +25,7 @@ User sessions provide lightweight, zero-friction identity for hackathon particip
 
 ### Requirement 1: Automatic Session Creation
 
-**User Story:** As a first-time visitor, I want an identity automatically assigned when I open SéanceDB, so that I can start reading and posting immediately.
+**User Story:** As a first-time visitor, I want an identity automatically assigned when I open SeanceDB, so that I can start reading and posting immediately.
 
 #### Acceptance Criteria
 
@@ -67,3 +67,17 @@ User sessions provide lightweight, zero-friction identity for hackathon particip
 - `server/db/schema.ts` is owned by `01-board-management` for the `boards` table init; this spec adds the `sessions` table to the same init file.
 - `02-real-time-posting` spec owns `broadcastPresenceUpdate()` called in Req 2 AC 1 and the WebSocket room management referenced in Req 3 AC 2.
 - All other specs (01, 02, 03) depend on this spec's `req.session` middleware for authenticated endpoints.
+
+## Amendment A: Kiro Crew hosting (header token)
+
+The Kiro Crew gateway proxy strips the `Cookie` header from every forwarded request, so the `seance_session` cookie never reaches the server when the app runs inside Kiro Crew. It also strips `X-Session-Token`, which the gateway treats as one of its own credential headers. This amendment adds an app-specific header, `X-Seance-Session`, as the credential the UI uses.
+
+### Requirement 5: Header-token sessions
+
+#### Acceptance Criteria
+
+1. WHEN the Frontend mints or restores a session, THE Frontend SHALL store the session token in `localStorage` under the key `seancedb:session-token`.
+2. THE Frontend SHALL send the stored token as the `X-Seance-Session` header on every request to the app backend, including the board event stream (`02-real-time-posting` Amendment A).
+3. WHEN `GET /api/sessions/me` returns `401` for a stored token, THE Frontend SHALL discard the stored token and mint a new session.
+4. THE Server SHALL resolve the session from the `seance_session` cookie, then the `X-Seance-Session` header, then the `X-Session-Token` header, and SHALL continue to set the cookie on `POST /api/sessions`, so direct (non-proxied) clients keep working.
+5. Accepted risk: a token in `localStorage` is readable by any script on the page, unlike an HttpOnly cookie. Sessions are anonymous story handles with no personal data, so this is accepted for this deployment.

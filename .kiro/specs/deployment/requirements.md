@@ -2,13 +2,13 @@
 
 ## Introduction
 
-This document defines the deployment behavior for SéanceDB, a Kiro Crew app. It specifies how a single operator can stand up a public, persistent Kiro Crew gateway on a fresh Linux host, mint a dashboard access token, and redeploy without losing story data. All requirements use EARS format for traceability and downstream property-based testing.
+This document defines the deployment behavior for SeanceDB, a Kiro Crew app. It specifies how a single operator can stand up a public, persistent Kiro Crew gateway on a fresh Linux host, mint a dashboard access token, and redeploy without losing story data. All requirements use EARS format for traceability and downstream property-based testing.
 
 ## Glossary
 
 | Term           | Meaning                                                                                                   |
 | -------------- | --------------------------------------------------------------------------------------------------------- |
-| **Gateway**    | The Kiro Crew host process that serves the SéanceDB dashboard.                                            |
+| **Gateway**    | The Kiro Crew host process that serves the SeanceDB dashboard.                                            |
 | **Crew home**  | The persistent volume mounted into the gateway container.                                                 |
 | **Token**      | Short-lived credential used to open the dashboard.                                                        |
 | **Fresh host** | A Linux machine with a package manager and outbound network access, with no prior Kiro Crew installation. |
@@ -43,7 +43,7 @@ This document defines the deployment behavior for SéanceDB, a Kiro Crew app. It
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL persist all SéanceDB board, message, and moderation data inside the Crew home volume.
+1. THE SYSTEM SHALL persist all SeanceDB board, message, and moderation data inside the Crew home volume.
 2. IF a redeploy is performed, THEN THE SYSTEM SHALL preserve the existing Crew home volume and SHALL NOT delete, recreate, or overwrite it.
 3. WHILE the volume is mounted read-write, THE SYSTEM SHALL restrict volume mutation to the gateway process only.
 
@@ -141,3 +141,16 @@ Property-based candidates for later:
 1. Should the bind address default to loopback with a reverse proxy in front, or bind publicly with gateway-managed TLS?
 2. Is a managed Kiro Crew Lightsail blueprint acceptable as an alternative documented path, or should the spec remain self-hosted only?
 3. What token TTL is appropriate for judge access during the submission window?
+
+## Amendment A: Kiro Crew app backend
+
+### Requirement A1: Backend entry point, proxy authentication and storage
+
+#### Acceptance Criteria
+
+1. THE `app.json` `backend.entryPoint` SHALL name the compiled server, `server/dist/index.js`, and the `setup.onInstall` and `setup.onUpdate` commands SHALL install and build both `server/` and `ui/`.
+2. THE server build SHALL exclude test files.
+3. WHEN `KIROCREW_PROXY_SECRET` is set, THE Server SHALL reject every request except `GET /health` whose `X-KiroCrew-Proxy` header is not a valid gateway signature, responding `401 { error: "Unauthorized" }`. A valid signature is `<ts>:<hex HMAC-SHA256(secret, "<ts>:<METHOD>:<raw request target>:<hex sha256(body)>")>` with `<ts>` (epoch seconds) within ±60 seconds of the server clock, compared in constant time.
+4. WHEN `KIROCREW_PROXY_SECRET` is unset (local development), THE Server SHALL skip the signature check.
+5. WHEN `SEANCEDB_DB_PATH` is unset and the gateway sets `KIROCREW_HOME` and `KIROCREW_APP_NAME`, THE Server SHALL store its SQLite database at `$KIROCREW_HOME/apps/$KIROCREW_APP_NAME/data/seancedb.sqlite` so boards survive backend restarts.
+6. THE Server SHALL never log the proxy secret or a signature value.

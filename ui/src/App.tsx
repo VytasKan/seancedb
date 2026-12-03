@@ -1,28 +1,66 @@
+import { useState } from 'react'
+import type React from 'react'
 import { useAppApi } from '@kirocrew/app-sdk'
-import { PageHeader, Card, CardTitle } from '@kirocrew/app-sdk/ui'
+import { PageHeader, Btn } from '@kirocrew/app-sdk/ui'
+import Lobby from './pages/Lobby'
+import BoardView from './pages/BoardView'
+import useSession from './lib/useSession'
+import { setApiTransport } from './lib/api'
+import './styles/room.css'
 
 // Entry point for the SéanceDB Kiro Crew app page.
-// Pages will be registered here as specs are implemented:
-//   Lobby     (01-board-management)  → ui/src/pages/Lobby.tsx
-//   BoardView (02-real-time-posting) → ui/src/pages/BoardView.tsx
+// The app has one host route, so Lobby ↔ BoardView switching is local state.
+
+// The page follows the dashboard theme; only the terminal view and the
+// medium's posts carry custom styling (see styles/room.css).
 
 export default function SeanceDB() {
+  // Set during render so child effects (session, boards, stream) already use it.
   const api = useAppApi()
-  void api // used by child pages via prop-drilling or context
+  setApiTransport((path, init) => api.raw(path, init))
+  const { session, loading, error } = useSession()
+  const [openSlug, setOpenSlug] = useState<string | null>(null)
+
+  let body: React.ReactNode
+  if (loading) {
+    body = <p role="status">Lighting the candles…</p>
+  } else if (error || !session) {
+    body = (
+      <div role="alert">
+        <p>The spirits cannot reach you right now. Please try again in a moment.</p>
+        {error && (
+          <details style={{ marginTop: '0.75rem', fontSize: '0.85rem', opacity: 0.85 }}>
+            <summary>What the spirits said</summary>
+            <code style={{ whiteSpace: 'pre-wrap' }}>{error}</code>
+          </details>
+        )}
+      </div>
+    )
+  } else if (openSlug) {
+    body = (
+      <>
+        <div style={{ marginBottom: '0.75rem' }}>
+          <Btn type="button" onClick={() => setOpenSlug(null)}>
+            ← Back to the boards
+          </Btn>
+        </div>
+        <BoardView slug={openSlug} />
+      </>
+    )
+  } else {
+    body = <Lobby onOpenBoard={setOpenSlug} />
+  }
 
   return (
     <>
       <PageHeader
         title="SéanceDB"
-        subtitle="The spirits are listening…"
+        subtitle={
+          session ? `${session.sigil} You sit at the table as ${session.handle}` : 'The spirits are listening…'
+        }
       />
       <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0">
-        <Card>
-          <CardTitle>Welcome to the Séance</CardTitle>
-          <p className="text-sm text-muted">
-            Board management and real-time posting are coming soon.
-          </p>
-        </Card>
+        <div className="seance-room">{body}</div>
       </div>
     </>
   )

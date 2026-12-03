@@ -19,6 +19,9 @@ const emptyState: BoardSocketState = {
   mediumChanneling: false,
   mediumPersona: null,
   connected: false,
+  closed: false,
+  participantCount: null,
+  tableStatus: null,
 };
 
 describe('boardSocketReducer — POST_CREATED', () => {
@@ -148,5 +151,40 @@ describe('boardSocketReducer — MEDIUM_CHANNELING', () => {
     const next = boardSocketReducer(state, { type: 'MEDIUM_CHANNELING', active: false });
     expect(next.posts).toHaveLength(1);
     expect(next.handles).toEqual(['ghost']);
+  });
+});
+
+describe('parseSseBuffer', () => {
+  it('returns complete data frames and keeps the partial remainder', async () => {
+    const { parseSseBuffer } = await import('./useBoardSocket.js');
+    const { events, rest } = parseSseBuffer(
+      ': connected\n\ndata: {"type":"_CONNECTED"}\n\n: keep-alive\n\ndata: {"type":"PRES',
+    );
+    expect(events).toEqual(['{"type":"_CONNECTED"}']);
+    expect(rest).toBe('data: {"type":"PRES');
+  });
+
+  it('handles CRLF line endings and multi-line data', async () => {
+    const { parseSseBuffer } = await import('./useBoardSocket.js');
+    const { events } = parseSseBuffer('data: a\r\ndata: b\r\n\r\n');
+    expect(events).toEqual(['a\nb']);
+  });
+});
+
+describe('table events (spec 05-session-table)', () => {
+  it('PARTICIPANT_JOINED records seat count and status', () => {
+    const next = boardSocketReducer(
+      { posts: [], handles: [], mediumChanneling: false, mediumPersona: null, connected: true, closed: false, participantCount: null, tableStatus: null },
+      { type: 'PARTICIPANT_JOINED', handle: 'a', participant_count: 2, status: 'in_progress' },
+    );
+    expect(next).toMatchObject({ participantCount: 2, tableStatus: 'in_progress', closed: false });
+  });
+
+  it('BOARD_CLOSED marks the table closed', () => {
+    const next = boardSocketReducer(
+      { posts: [], handles: [], mediumChanneling: false, mediumPersona: null, connected: true, closed: false, participantCount: 2, tableStatus: 'in_progress' },
+      { type: 'BOARD_CLOSED' },
+    );
+    expect(next).toMatchObject({ closed: true, tableStatus: 'closed' });
   });
 });

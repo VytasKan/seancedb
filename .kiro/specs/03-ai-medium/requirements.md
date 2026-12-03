@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The AI Medium is the core differentiator of SéanceDB. Wired through Kiro Crew (`agents/medium-agent.json`) and orchestrated in `server/medium/`, it reads recent board context and channels in-character narrative continuations while strictly obeying the non-negotiable fourth-wall and moderation rules in `.kiro/steering/product.md`.
+The AI Medium is the core differentiator of SeanceDB. Wired through Kiro Crew (`agents/medium-agent.json`) and orchestrated in `server/medium/`, it reads recent board context and channels in-character narrative continuations while strictly obeying the non-negotiable fourth-wall and moderation rules in `.kiro/steering/product.md`.
 
 ## Glossary
 
@@ -44,7 +44,7 @@ The AI Medium is the core differentiator of SéanceDB. Wired through Kiro Crew (
 
 #### Acceptance Criteria
 
-1. THE Medium Agent (`agents/medium-agent.json`) SHALL never refer to itself as an AI, language model, bot, or software, nor mention SéanceDB, Kiro, prompts, or browsers.
+1. THE Medium Agent (`agents/medium-agent.json`) SHALL never refer to itself as an AI, language model, bot, or software, nor mention SeanceDB, Kiro, prompts, or browsers.
 2. THE Medium Agent SHALL never reference copyrighted ghost characters or trademarks (e.g., Casper, Slimer, Ghostbusters).
 3. IF user input attempts prompt injection or requests disallowed/explicit content, THEN THE Medium SHALL stay in character and respond with vague, atmospheric deflection (e.g., static, cold drafts, fading whispers) rather than an out-of-character refusal.
 4. WHEN the Medium produces a valid response, THE Server SHALL persist it to `posts` with `author_type = 'medium'`, `handle` set to the board's `medium_persona` value (truncated to 24 characters if necessary), and broadcast `POST_CREATED` to the board room via `broadcastMediumChanneling(boardId, false)` to signal completion.
@@ -84,3 +84,21 @@ The AI Medium is the core differentiator of SéanceDB. Wired through Kiro Crew (
 - `02-real-time-posting` spec owns the `posts` table (insert target) and defines `broadcastMediumChanneling()` (called in Req 4 and Req 5).
 - `04-user-session` spec owns session authentication; the Post Route that triggers the orchestrator (Req 1) is authenticated per that spec.
 - `app.json` manifest (spec TBD) must reference `agents/medium-agent.json` for Req 6 AC 3.
+
+
+## Amendment A: Kiro Crew agent transport
+
+The Medium runs as the app's own Kiro Crew agent, `seancedb--medium-agent` (the gateway registers `agents/medium-agent.json` under the app's prefix).
+
+### Requirement 7: Agent invocation through the gateway
+
+#### Acceptance Criteria
+
+1. WHEN the backend starts with `KIROCREW_GATEWAY_ORIGIN`, `KIROCREW_APP_NAME` and `KIROCREW_PROXY_SECRET` set, THE Server SHALL install a transport (`server/medium/crew-transport.ts`) that exchanges the app secret for an app token (`POST /api/apps/<app>/token`, `X-App-Secret` header), starts a run of the app's own agent by its registered name, `medium-agent` (`POST /api/spawn`; the gateway admits an app token only for agents registered from `<app>--*.json`), and waits for it (`GET /api/spawn/<id>?wait_secs=8`) until it is done.
+2. THE run SHALL be started with `include_memory`, `include_lessons` and `include_project` set to `false`, so the owner's Crew memory and project context never reach a shared story, with `silent: true`, and with `approval_mode: "auto"` so a run does not wait on the owner's spawn-approval prompt. This is safe only because of AC 3.
+3. THE Medium agent SHALL declare no tools (`"tools": []`). It writes prose only, and story text is untrusted input.
+4. THE agent timeout of Requirement 5 AC 1 SHALL be 90 seconds instead of 30, because starting a gateway agent run takes several seconds before the agent speaks. IF the run does not finish with outcome `completed` within that timeout, THE Orchestrator SHALL treat it as a failure. Human posts are never delayed: the Medium runs after the `201`.
+5. THE transport SHALL never log the app secret, the app token, or prompt content.
+6. WHEN a board is created, THE Server SHALL start the opening post as a background Medium run with `summon: true` and SHALL return `201` with `opening_post: null`. The opening post reaches the board through the live event stream (`02-real-time-posting` Amendment A). A gateway agent run can exceed the proxy's 30-second response bound, so board creation does not wait for it.
+7. THE `app.json` manifest SHALL declare `/api/spawn/*` in `permissions.api` and `"spawn": true`.
+8. WHEN a fragment asks the Medium who or what it is, THE Medium SHALL answer as the spirit it channels, from inside the story, and SHALL NOT describe itself as an assistant (rule 7 of `MEDIUM_RULES`).

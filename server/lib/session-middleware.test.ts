@@ -97,6 +97,22 @@ describe('resolveSession', () => {
     expect(session!.id).toBe(SESSION_ID); // cookie wins
   });
 
+  it('reads the X-Seance-Session header the UI sends through the gateway', async () => {
+    const db = makeDb();
+    insertSession(db, SESSION_ID, SESSION_HANDLE, SESSION_SIGIL, SESSION_CREATED_AT);
+    const req = makeReq({ headers: { 'x-seance-session': SESSION_ID } });
+    const session = await resolveSession(req, db);
+    expect(session!.id).toBe(SESSION_ID);
+  });
+  it('prefers X-Seance-Session over X-Session-Token', async () => {
+    const db = makeDb();
+    const otherId = 'other-id-0000-0000-0000-000000000000';
+    insertSession(db, SESSION_ID, SESSION_HANDLE, SESSION_SIGIL, SESSION_CREATED_AT);
+    insertSession(db, otherId, 'OtherHandle_001', '🕯', SESSION_CREATED_AT + 1);
+    const req = makeReq({ headers: { 'x-seance-session': SESSION_ID, 'x-session-token': otherId } });
+    const session = await resolveSession(req, db);
+    expect(session!.id).toBe(SESSION_ID);
+  });
   it('returns null when neither cookie nor header is present', async () => {
     const db = makeDb();
     const req = makeReq();

@@ -1,47 +1,45 @@
-/* Typewriter animation for medium posts.
-   Uses steps() to reveal characters progressively left-to-right.
-   The element must have a fixed width matching its content, so we
-   animate max-width from 0 to 100% with steps tied to the character
-   count via a CSS custom property --char-count. */
-
-@keyframes typewriter-reveal {
-  from {
-    max-width: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    max-width: 100%;
-    clip-path: inset(0 0% 0 0);
-  }
+/* Ghostly arrival: each letter drifts in out of a blur, stutters once, and
+   leaves a brief halo. Opacity never strobes: the dips are partial and only
+   on single letters. */
+@keyframes ghost-in {
+  0%   { opacity: 0;    filter: blur(6px); transform: translateY(-4px); text-shadow: 0 0 14px rgba(255, 210, 140, 0); }
+  35%  { opacity: 0.85; filter: blur(2px); text-shadow: 0 0 16px rgba(255, 210, 140, 0.9); }
+  50%  { opacity: 0.35; filter: blur(1px); }
+  75%  { opacity: 1;    filter: blur(0);   transform: translateY(0); text-shadow: 0 0 12px rgba(255, 210, 140, 0.7); }
+  100% { opacity: 1;    filter: blur(0);   transform: translateY(0); }
 }
-
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
 @keyframes medium-pulse {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50%       { opacity: 1;   transform: scale(1.04); }
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%       { opacity: 1;    transform: scale(1.03); }
 }
-
-.mediumContent {
+.ghostWord {
   display: inline-block;
-  overflow: hidden;
-  white-space: pre-wrap;
-  word-break: break-word;
-  animation: typewriter-reveal calc(var(--char-count, 40) * 40ms) steps(var(--char-count, 40), end) forwards;
+  white-space: nowrap;
 }
-
-.mediumContent::after {
-  content: '|';
-  margin-left: 1px;
-  animation: cursor-blink 0.7s step-end infinite;
-  /* Hide the cursor once the text is fully revealed */
-  animation-delay: calc(var(--char-count, 40) * 40ms);
+.ghostChar {
+  display: inline-block;
+  opacity: 0;
+  animation: ghost-in 1100ms ease-out both;
 }
-
 .channelingIndicator {
   display: inline-block;
-  animation: medium-pulse 1.8s ease-in-out infinite;
+  animation: medium-pulse 2.4s ease-in-out infinite;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghostChar,
+  .channelingIndicator {
+    animation: none;
+    opacity: 1;
+  }
 }

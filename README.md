@@ -1,10 +1,10 @@
-# SéanceDB
+# SeanceDB
 
 A haunted BBS/IRC revival for collaborative storytelling. Create themed boards, post story fragments in real time, and let AI mediums continue the narrative.
 
 ## What it is
 
-SéanceDB resurrects the bulletin-board experience as a Kiro Crew app. Users join themed séance rooms, contribute story fragments, and watch an AI medium channel atmospheric continuations in real time. A phosphor-green terminal view sits alongside the candlelit web interface.
+SeanceDB resurrects the bulletin-board experience as a Kiro Crew app. Users join themed séance rooms, contribute story fragments, and watch an AI medium channel atmospheric continuations in real time. A phosphor-green terminal view sits alongside the candlelit web interface.
 
 ## Setup
 
@@ -64,6 +64,6 @@ All features are described in [`.kiro/specs/`](.kiro/specs/) before implementati
 
 | Asset | License | Source |
 |---|---|---|
-| *(no external assets yet)* | — | — |
+| `assets/icon.png` | Original work, same license as this repository | Drawn for SeanceDB with a Python script (no third-party art) |
 
 > Any image, font, or audio added to this repo must have its license recorded in this table before the file is committed.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement lightweight persistent identity for SéanceDB: a `sessions` SQLite table, three HTTP endpoints, an Express session middleware, a React hook, and a handle-editor component. Property-based tests cover all eight correctness properties from the design.
+Implement lightweight persistent identity for SeanceDB: a `sessions` SQLite table, three HTTP endpoints, an Express session middleware, a React hook, and a handle-editor component. Property-based tests cover all eight correctness properties from the design.
 
 ## Tasks
 

@@ -58,3 +58,20 @@ Users submit story fragments to a board and watch both human contributions and A
 - `01-board-management` spec owns the `boards` table and `slug → board_id` resolution used in Requirement 1 and Requirement 2.
 - `03-ai-medium` spec owns the Medium Orchestrator that calls `broadcastMediumChanneling()` defined in Requirement 2.
 - `04-user-session` spec owns session credential validation (Req 1 AC 3, Req 2 AC 1) and the `/nick` handle-update endpoint (Req 3 AC 4).
+
+## Amendment A: Kiro Crew hosting (Server-Sent Events transport)
+
+The Kiro Crew gateway reverse-proxies app backends at `/apps/seancedb/api/*`. The proxy forwards plain HTTP and `text/event-stream` responses only. It does not proxy WebSocket upgrades. It strips the `Cookie` and `Authorization` request headers. An event stream must emit an event or a `:` comment at least every 60 seconds or the gateway cuts it. This amendment supersedes the WebSocket transport in Requirement 2 and Requirement 3 for the UI. Event payloads (`POST_CREATED`, `PRESENCE_UPDATE`, `MEDIUM_CHANNELING`) and their meaning are unchanged.
+
+### Requirement 5: Board event stream
+
+#### Acceptance Criteria
+
+1. WHEN a client sends `GET /api/boards/:slug/events` with a valid session header (`X-Seance-Session`, see `04-user-session` Amendment A), THE Server SHALL respond `200` with `Content-Type: text/event-stream`, register the stream in the board's room through `server/realtime/broadcast.ts`, and emit a `PRESENCE_UPDATE` event listing active handles.
+2. THE Server SHALL write each broadcast payload to every registered stream as one SSE `data:` frame containing the JSON payload, exactly once per stream.
+3. THE Server SHALL write an SSE comment line (`: keep-alive`) to each open stream at least every 25 seconds.
+4. IF the session credential is missing or invalid, THE Server SHALL respond `401 { error: "Unauthorized" }` and SHALL NOT register the stream.
+5. IF the board slug does not exist, THE Server SHALL respond `404 { error: "Board not found" }` and SHALL NOT register the stream.
+6. WHEN the client disconnects, THE Server SHALL unregister the stream, remove its presence entry, and emit an updated `PRESENCE_UPDATE` to the remaining streams.
+7. THE React UI SHALL read the stream with `fetch` (so it can send the session header) and SHALL reconnect with backoff when the stream ends or fails, showing the existing "Reconnecting to the séance…" status while disconnected.
+8. `server/realtime/ws-server.ts` MAY remain in the codebase for direct (non-proxied) use, but the UI SHALL NOT depend on it.

@@ -149,7 +149,7 @@ describe('ws-server: WebSocket upgrade handler', () => {
 
   it('registers the socket when the session is valid and the board exists', async () => {
     mockResolveSession.mockResolvedValue(VALID_SESSION);
-    mockGetBoardBySlug.mockReturnValue(VALID_BOARD);
+    mockGetBoardBySlug.mockReturnValue({ ...VALID_BOARD, posts: [] });
 
     const result = await connectWs(port, VALID_BOARD.slug);
 
@@ -173,7 +173,7 @@ describe('ws-server: WebSocket upgrade handler', () => {
     mockResolveSession.mockResolvedValue(null);
     // getBoardBySlug should NOT be reached — but configure it to return a
     // board anyway so the test would fail loudly if it were called.
-    mockGetBoardBySlug.mockReturnValue(VALID_BOARD);
+    mockGetBoardBySlug.mockReturnValue({ ...VALID_BOARD, posts: [] });
 
     const result = await connectWs(port, VALID_BOARD.slug);
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Board management is the foundational data layer for SéanceDB. It owns the `boards` SQLite table, the three REST endpoints that read and write it (`POST /api/boards`, `GET /api/boards`, `GET /api/boards/:slug`), and the two React pages that display boards to users (Lobby and BoardView).
+Board management is the foundational data layer for SeanceDB. It owns the `boards` SQLite table, the three REST endpoints that read and write it (`POST /api/boards`, `GET /api/boards`, `GET /api/boards/:slug`), and the two React pages that display boards to users (Lobby and BoardView).
 
 This spec does not own WebSocket broadcasting, session minting, the `posts` table, or the AI Medium orchestrator — those belong to specs 02–04. Board creation has a soft dependency on the AI Medium (opening post) and a hard compile-time dependency on the `posts` table (reading post counts and post history), both handled with graceful fallbacks.
 

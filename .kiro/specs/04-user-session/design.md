@@ -2,7 +2,7 @@
 
 ## Overview
 
-User sessions provide lightweight, persistent identity for SéanceDB visitors. Every post, presence entry, and moderation action is attributed to a session, so the haunted BBS has named participants without requiring email signups or OAuth flows.
+User sessions provide lightweight, persistent identity for SeanceDB visitors. Every post, presence entry, and moderation action is attributed to a session, so the haunted BBS has named participants without requiring email signups or OAuth flows.
 
 This spec owns three HTTP endpoints (`POST /api/sessions`, `GET /api/sessions/me`, `PATCH /api/sessions/me`), the `sessions` SQLite table (initialized alongside the `boards` table in `server/db/schema.ts`), a reusable `requireSession` Express middleware and `resolveSession` helper, and the React hook and UI component that manage identity on the frontend.
 
@@ -410,3 +410,14 @@ Each test is tagged with:
 - WebSocket connection accepted and presence emitted when a valid session token is provided.
 
 These use an in-memory SQLite instance spun up per test file.
+
+## Amendment A: Kiro Crew hosting (header token)
+
+See requirements Amendment A. `resolveSession` (`server/lib/session-middleware.ts`) checks the cookie, then `X-Seance-Session`, then `X-Session-Token`. The gateway strips `X-Session-Token`, so the UI uses `X-Seance-Session`.
+
+| File | Change |
+|---|---|
+| `ui/src/lib/api.ts` | `apiFetch(path, init)` prefixes `/apps/seancedb/api`, adds `X-Seance-Session` from `localStorage`, and sets `Content-Type: application/json` when a body is sent. `setSessionToken` and `clearSessionToken` manage the stored value. |
+| `ui/src/lib/useSession.ts` | Uses `apiFetch`. Stores the token after mint or restore; clears it on a 401 before minting. |
+| `ui/src/App.tsx` | Calls `useSession()` and renders the Lobby or BoardView only once a session exists. |
+| `ui/src/App.tsx` (transport) | Hands `useAppApi().raw` to `setApiTransport` so every backend call carries the dashboard's credentials. The gateway refuses a plain `fetch` to `/apps/seancedb/api/*` with 403. `app.json` declares `/apps/seancedb/api/*` in `permissions.api` (the SDK matches an entry without `*` only as an exact path or a `/`-separated child of it) so the SDK admits the path. |

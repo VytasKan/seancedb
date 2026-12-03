@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-memory rate limiter, WebSocket room/presence infrastructure, the HTTP post route, and the two React feed views. Each step builds on the previous and wires into the existing board management (`01-board-management`) and session (`04-user-session`) infrastructure.
+Implement the live posting layer for SeanceDB: the `posts` SQLite table, in-memory rate limiter, WebSocket room/presence infrastructure, the HTTP post route, and the two React feed views. Each step builds on the previous and wires into the existing board management (`01-board-management`) and session (`04-user-session`) infrastructure.
 
 ## Tasks
 
@@ -71,7 +71,7 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
 - [x] 4. Checkpoint — schema, rate limiter, and broadcast core complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Implement `server/realtime/ws-server.ts`
+- [x] 5. Implement `server/realtime/ws-server.ts`
   - Export `mountWebSocketServer(httpServer: http.Server): void`
   - Parse `boardSlug` from upgrade request query string
   - Call `resolveSession()` (spec 04) using `seance_session` cookie or `X-Session-Token` query param
@@ -80,19 +80,19 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
   - Call `registerSocket(boardId, ws, session)` and attach a `close` listener that calls `unregisterSocket(ws)`
   - _Requirements: 2.1, 2.2, 2.3_
 
-  - [-] 5.1 Write property test for WebSocket auth gate (Property 5)
+  - [x] 5.1 Write property test for WebSocket auth gate (Property 5)
     - **Property 5: WebSocket auth gate**
     - Use `fc.oneof(fc.constant(undefined), fc.string())` for token; mock `resolveSession` returning `null`
     - Assert close code is always `4001` and `registerSocket` is never called
     - **Validates: Requirements 2.3**
 
-  - [-] 5.2 Write unit tests for WebSocket upgrade handler
+  - [x] 5.2 Write unit tests for WebSocket upgrade handler
     - Test valid session + valid slug → `registerSocket` called, no close
     - Test missing session → close `4001`
     - Test valid session + unknown slug → close `4404`
     - _Requirements: 2.1, 2.3_
 
-- [ ] 6. Implement `server/routes/posts.ts`
+- [x] 6. Implement `server/routes/posts.ts`
   - Register `POST /api/boards/:slug/posts` on the Express router
   - Return `401` if `req.session` is absent (set by spec 04 middleware)
   - Call `getBoardBySlug(slug)`; return `404` if null
@@ -103,7 +103,7 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
   - Fire-and-forget `triggerMedium(board, post)` wrapped in a catch that swallows errors
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-  - [~] 6.1 Write unit tests for the posts route
+  - [x] 6.1 Write unit tests for the posts route
     - Test `401` when session is absent
     - Test `404` when slug is unknown
     - Test `400` for empty content and for content exceeding 1,000 characters
@@ -111,10 +111,10 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
     - Test `201` happy path: DB insert called, broadcast called, Medium trigger called
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-- [~] 7. Checkpoint — server-side implementation complete
+- [x] 7. Checkpoint — server-side implementation complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Implement `ui/src/lib/useBoardSocket.ts`
+- [x] 8. Implement `ui/src/lib/useBoardSocket.ts`
   - Define `BoardSocketState` interface and `Post` type (mirroring the server shape)
   - Implement `useBoardSocket(boardSlug: string)` returning state and `sendPost`
   - Open WebSocket to `/ws?boardSlug=${boardSlug}` on mount; close on unmount
@@ -125,14 +125,14 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
   - Implement `sendPost(content, summon?)` as an HTTP `POST` via `fetch` (not over the socket)
   - _Requirements: 3.1, 3.2_
 
-  - [-] 8.1 Write unit tests for `useBoardSocket` reducer
+  - [x] 8.1 Write unit tests for `useBoardSocket` reducer
     - Test `POST_CREATED` deduplication: appending the same `id` twice leaves only one entry
     - Test `PRESENCE_UPDATE` replaces the full handles array
     - Test `MEDIUM_CHANNELING { active: true }` sets `mediumChanneling` and `mediumPersona`
     - Test `MEDIUM_CHANNELING { active: false }` clears `mediumChanneling`
     - _Requirements: 3.1_
 
-- [-] 9. Implement `ui/src/pages/BoardView.tsx`
+- [x] 9. Implement `ui/src/pages/BoardView.tsx`
   - Declare `type ViewMode = 'candlelit' | 'terminal'` and `useState<ViewMode>('candlelit')`
   - Call `useBoardSocket(slug)` once; pass socket state as props to the active feed component
   - Call `useBoard(slug)` (spec 01) for board metadata (title, theme, persona)
@@ -141,7 +141,7 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
   - Add appropriate ARIA labels and keyboard accessibility to the toggle control
   - _Requirements: 3.2_
 
-- [ ] 10. Implement `ui/src/components/CandelitFeed.tsx`
+- [x] 10. Implement `ui/src/components/CandelitFeed.tsx`
   - Accept `CandelitFeedProps` (`posts`, `handles`, `mediumChanneling`, `mediumPersona`, `onSendPost`)
   - Render human posts left-aligned and medium posts centered with atmospheric styling
   - Render a pulsing "the medium stirs…" indicator when `mediumChanneling` is `true`
@@ -149,7 +149,7 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
   - Provide a text input wired to `onSendPost`; label it accessibly
   - _Requirements: 3.1, 3.3_
 
-- [ ] 11. Implement `ui/src/components/TerminalFeed.tsx` and `parseTerminalInput`
+- [x] 11. Implement `ui/src/components/TerminalFeed.tsx` and `parseTerminalInput`
   - Export `parseTerminalInput(input: string): ParsedCommand` as a pure function
   - Implement the four commands: `/nick <name>` → `{ type: 'nick', name }`, `/who` → `{ type: 'who' }`, `/summon <text>` → `{ type: 'summon', content }`, `/clear` → `{ type: 'clear' }`
   - Everything else → `{ type: 'post', content: input }`
@@ -158,25 +158,25 @@ Implement the live posting layer for SéanceDB: the `posts` SQLite table, in-mem
   - Apply phosphor-green terminal styling; ensure sufficient color contrast (WCAG AA)
   - _Requirements: 3.2, 3.4_
 
-  - [~] 11.1 Write unit tests for `parseTerminalInput`
+  - [x] 11.1 Write unit tests for `parseTerminalInput`
     - Test each slash command variant including edge cases: `/summon` with no text, `/nick` with no name, unknown slash command treated as post
     - _Requirements: 3.4_
 
-- [~] 12. Write property-based tests for `last_activity_at` monotonicity (Property 4)
+- [x] 12. Write property-based tests for `last_activity_at` monotonicity (Property 4)
   - Create `tests/real-time-posting/schema.test.ts`
   - Use `fc.array(fc.integer({ min: 1 }), { minLength: 1 })` for `created_at` sequences
   - Assert `boards.last_activity_at` is non-decreasing after each insert and equals the max `created_at` in the sequence
   - Tag: `// Feature: 02-real-time-posting, Property 4: last_activity_at monotonicity`
   - **Validates: Requirements 0.2**
 
-- [~] 13. Write integration tests in `tests/real-time-posting/integration.test.ts`
+- [x] 13. Write integration tests in `tests/real-time-posting/integration.test.ts`
   - Full post flow with in-memory SQLite: insert via route, assert broadcast spy called once, assert `last_activity_at` updated
   - WebSocket connect with valid session: assert `registerSocket` called, `PRESENCE_UPDATE` emitted with correct handle
   - WebSocket disconnect: assert socket removed, updated `PRESENCE_UPDATE` emitted
   - Rate-limit integration: 5 posts succeed, 6th returns `429`, Medium mock not called on 6th
   - _Requirements: 1.1, 1.2, 0.2, 2.1, 2.2, 1.5_
 
-- [~] 14. Final checkpoint — all tests pass
+- [x] 14. Final checkpoint — all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

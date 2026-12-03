@@ -1,0 +1,235 @@
+{
+  "pbtResults": {
+    "2.2 Write property tests for `assemblePrompt` (Properties 7 & 9)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796272319248
+    }
+  },
+  "executionHistory": {
+    "1.1 Write unit tests for `truncateToSentence`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266366847
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266374590
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266402902
+      }
+    ],
+    "1.2 Write property tests for `truncateToSentence` (Properties 5 & 6)": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266366917
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266403378
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266424434
+      }
+    ],
+    "2.1 Write unit tests for `assemblePrompt`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266366956
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266428855
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272291921
+      }
+    ],
+    "2.2 Write property tests for `assemblePrompt` (Properties 7 & 9)": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266366990
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272293213
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272325295
+      }
+    ],
+    "3. Implement `server/medium/agent.ts`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367030
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266428902
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272292064
+      }
+    ],
+    "4. Create `agents/medium-agent.json`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367065
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266428952
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272292866
+      }
+    ],
+    "5. Checkpoint — verify modules compile and unit tests pass": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367106
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272327165
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272349205
+      }
+    ],
+    "6.1 Write unit tests for orchestrator logic": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367140
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272353306
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272415713
+      }
+    ],
+    "6.2 Write property tests for orchestrator logic (Properties 1–4 & 8)": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367181
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272416746
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272463851
+      }
+    ],
+    "7. Wire `triggerMedium` into the Post Route": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367221
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272417198
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272463133
+      }
+    ],
+    "8. Write integration tests in `tests/ai-medium/integration.test.ts`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367256
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272465636
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272502503
+      }
+    ],
+    "9. Final checkpoint — full test suite passes": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266367290
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272503192
+      },
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272554647
+      }
+    ],
+    "1. Implement `server/medium/truncate.ts`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796266424477
+      }
+    ],
+    "2. Implement `server/medium/prompt.ts`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272325337
+      }
+    ],
+    "6. Implement `server/medium/orchestrator.ts`": [
+      {
+        "executionId": "7e3a680e-1042-4b40-9cc4-aa1988cf8db6",
+        "chatSessionId": "sess_b05ab0bd-a18d-454d-98e1-e030e06172b4",
+        "timestamp": 1796272463881
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ import {
 // ---------------------------------------------------------------------------
 
 type MockSocket = {
-  send: ReturnType<typeof vitest.fn>;
+  send: ReturnType<typeof vi.fn>;
   readyState: number;
 };
 

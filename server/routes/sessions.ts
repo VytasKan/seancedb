@@ -8,13 +8,13 @@ import { resolveSession, makeRequireSession } from '../lib/session-middleware.js
 // Optional broadcast import — spec 02 may not be implemented yet
 // ---------------------------------------------------------------------------
 
-let broadcastPresenceUpdate: ((boardIds: string[]) => void) | null = null;
+let updatePresenceHandle: ((sessionId: string, handle: string) => void) | null = null;
 try {
   // broadcast.ts is added by spec 02; guard so this module loads cleanly without it
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore — module may not exist until spec 02 is implemented
   const mod = await import('../realtime/broadcast.js'); // eslint-disable-line
-  broadcastPresenceUpdate = (mod as { broadcastPresenceUpdate?: (ids: string[]) => void }).broadcastPresenceUpdate ?? null;
+  updatePresenceHandle = (mod as unknown as { updatePresenceHandle?: (sessionId: string, handle: string) => void }).updatePresenceHandle ?? null;
 } catch {
   console.warn('[sessions] realtime/broadcast.ts not found — presence broadcast disabled');
 }
@@ -141,11 +141,11 @@ export function makeSessionsRouter(db: Database.Database): Router {
 
     const updated = updateSessionHandle(db, req.session!.id, handle);
 
-    if (broadcastPresenceUpdate) {
+    if (updatePresenceHandle) {
       try {
-        broadcastPresenceUpdate([]);
+        updatePresenceHandle(updated.id, updated.handle);
       } catch (err) {
-        console.error('[sessions] broadcastPresenceUpdate failed:', err);
+        console.error('[sessions] updatePresenceHandle failed:', err);
       }
     }
 

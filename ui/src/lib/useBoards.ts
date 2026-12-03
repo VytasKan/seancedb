@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
+import { apiFetch } from './api';
+import type { BoardStatus } from './boardState';
 
+/** Row shape returned by GET /api/boards. */
 export interface BoardSummary {
   id: string;
   slug: string;
@@ -8,8 +11,20 @@ export interface BoardSummary {
   medium_persona: string;
   post_count: number;
   last_activity_at: number;
+  status: BoardStatus;
+  max_participants: number;
+  participant_count: number;
 }
 
+export interface BoardPost {
+  id: string;
+  author_type: 'human' | 'medium';
+  handle: string;
+  content: string;
+  created_at: number;
+}
+
+/** Shape returned by GET /api/boards/:slug (at most 100 posts, oldest first). */
 export interface BoardDetail {
   id: string;
   slug: string;
@@ -19,72 +34,90 @@ export interface BoardDetail {
   created_by: string;
   created_at: number;
   last_activity_at: number;
-  post_count: number;
+  status: BoardStatus;
+  max_participants: number;
+  participant_count: number;
+  posts: BoardPost[];
 }
 
 export interface UseBoardsResult {
   boards: BoardSummary[];
   loading: boolean;
-  error: string | null;
+  error: unknown;
 }
 
 export interface UseBoardResult {
   board: BoardDetail | null;
   loading: boolean;
-  error: string | null;
+  error: unknown;
 }
 
 export function useBoards(): UseBoardsResult {
   const [boards, setBoards] = useState<BoardSummary[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
-    fetch('/api/boards')
+
+    apiFetch('/boards')
       .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<{ boards: BoardSummary[] }>;
+        if (!res.ok) throw new Error(`GET /api/boards failed: ${res.status}`);
+        return res.json() as Promise<BoardSummary[]>;
       })
       .then((data) => {
-        setBoards(data.boards);
+        if (cancelled) return;
+        setBoards(data);
         setError(null);
       })
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Failed to load boards');
+        if (!cancelled) setError(err);
       })
       .finally(() => {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return { boards, loading, error };
 }
 
+/** A 404 resolves to `board: null` with no error. */
 export function useBoard(slug: string): UseBoardResult {
   const [board, setBoard] = useState<BoardDetail | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
 
   useEffect(() => {
-    if (!slug) return;
+    let cancelled = false;
     setLoading(true);
-    fetch(`/api/boards/${encodeURIComponent(slug)}`)
+    setBoard(null);
+
+    apiFetch(`/boards/${encodeURIComponent(slug)}`)
       .then((res) => {
         if (res.status === 404) return null;
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<{ board: BoardDetail }>;
+        if (!res.ok) throw new Error(`GET /api/boards/${slug} failed: ${res.status}`);
+        return res.json() as Promise<BoardDetail>;
       })
       .then((data) => {
-        setBoard(data ? data.board : null);
+        if (cancelled) return;
+        setBoard(data);
         setError(null);
       })
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Failed to load board');
+        if (!cancelled) setError(err);
       })
       .finally(() => {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   return { board, loading, error };

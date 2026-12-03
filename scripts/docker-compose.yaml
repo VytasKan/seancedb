@@ -1,0 +1,28 @@
+# SeanceDB gateway: declarative equivalent of scripts/deploy-docker.sh.
+# Run from the repo root: docker compose --env-file .env -f scripts/docker-compose.yaml up -d
+#
+# Image reference is assembled only from variables (no literal image string):
+#   ${SEANCEDB_IMAGE_REGISTRY}  optional prefix, include trailing slash, e.g. "registry.example.com/team/"
+#   ${SEANCEDB_IMAGE_NAME}      repository name, defaults to the container name
+#   ${SEANCEDB_IMAGE_TAG}       required
+#
+# Never run `docker compose down -v` or remove the Crew home volume.
+# The volume is external, so Compose neither creates nor deletes it.
+# Create it first (deploy-docker.sh does this): docker volume create "$SEANCEDB_VOLUME_NAME"
+
+services:
+  gateway:
+    image: ${SEANCEDB_IMAGE_REGISTRY:-}${SEANCEDB_IMAGE_NAME:-${SEANCEDB_CONTAINER_NAME:-seancedb-gateway}}:${SEANCEDB_IMAGE_TAG:?SEANCEDB_IMAGE_TAG is not set}
+    container_name: ${SEANCEDB_CONTAINER_NAME:-seancedb-gateway}
+    restart: unless-stopped
+    ports:
+      - "${SEANCEDB_BIND_ADDR:-127.0.0.1}:${SEANCEDB_PORT:-3000}:3000"
+    volumes:
+      - crew-home:/crew-home
+    env_file:
+      - ../.env
+
+volumes:
+  crew-home:
+    name: ${SEANCEDB_VOLUME_NAME:-seancedb-crew-home}
+    external: true

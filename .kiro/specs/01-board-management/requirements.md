@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Boards are the top-level haunted storytelling rooms in SéanceDB. Each board defines a narrative theme, an AI medium persona, and an isolated feed of story fragments stored in SQLite and exposed via REST routes in `server/routes/boards.ts`.
+Boards are the top-level haunted storytelling rooms in SeanceDB. Each board defines a narrative theme, an AI medium persona, and an isolated feed of story fragments stored in SQLite and exposed via REST routes in `server/routes/boards.ts`.
 
 ## Glossary
 
@@ -63,6 +63,8 @@ Boards are the top-level haunted storytelling rooms in SéanceDB. Each board def
 
 1. THE Server SHALL NOT provide a delete or archive endpoint for boards in this spec. Boards are permanent by design; story rooms do not close.
 2. THE Server SHALL NOT provide an update or edit endpoint for `title`, `theme_prompt`, or `medium_persona` after creation in this spec.
+
+> **Amended by `05-session-table`:** Requirement 5.1 no longer holds (a creator may close a board; closed boards stay readable), Requirement 4.1 gains `status`, `max_participants`, `closed_at` and `created_by_session`, and Requirement 1.2 no longer holds (the Medium opens on first join, not at creation).
 
 ## Dependencies
 

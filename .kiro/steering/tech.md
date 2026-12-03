@@ -1,6 +1,6 @@
 ## Kiro Crew App Architecture
 
-SéanceDB is built as a Kiro Crew app, not a standalone SPA.
+SeanceDB is built as a Kiro Crew app, not a standalone SPA.
 
 - **App Scaffold:** Follows the standard Kiro Crew app structure (`app.json`, `agents/`, `skills/`, `ui/`).
 - **Frontend (UI):** Vite + React + TypeScript (strict). Built into the `ui/` folder. Uses `@kirocrew/app-sdk` hooks for API and event communication. `vite.config.ts` treats `@kirocrew/app-sdk` and React as externals.

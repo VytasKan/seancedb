@@ -62,7 +62,7 @@ describe('POST /api/sessions', () => {
 
     const res = await request(app).post('/api/sessions');
 
-    const setCookie = res.headers['set-cookie'] as string[] | undefined;
+    const setCookie = res.headers['set-cookie'] as unknown as string[] | undefined;
     const raw = Array.isArray(setCookie) ? setCookie.join(';') : (setCookie ?? '');
     expect(raw.toLowerCase()).toContain('httponly');
   });
@@ -72,7 +72,7 @@ describe('POST /api/sessions', () => {
 
     const res = await request(app).post('/api/sessions');
 
-    const setCookie = res.headers['set-cookie'] as string[] | undefined;
+    const setCookie = res.headers['set-cookie'] as unknown as string[] | undefined;
     const raw = Array.isArray(setCookie) ? setCookie.join(';') : (setCookie ?? '');
     expect(raw.toLowerCase()).toContain('samesite=strict');
   });
