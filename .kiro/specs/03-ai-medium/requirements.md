@@ -88,7 +88,7 @@ The AI Medium is the core differentiator of SeanceDB. Wired through Kiro Crew (`
 
 ## Amendment A: Kiro Crew agent transport
 
-The Medium runs as the app's own Kiro Crew agent, `seancedb--medium-agent` (the gateway registers `agents/medium-agent.json` under the app's prefix).
+The Medium runs as the app's own Kiro Crew agent, `medium-agent` (the gateway registers `agents/medium-agent.json` under the `name` field inside the file, with no app prefix).
 
 ### Requirement 7: Agent invocation through the gateway
 

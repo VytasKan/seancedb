@@ -13,7 +13,8 @@ import {
   seatsLabel,
   type ViewerRole,
 } from '../lib/boardState';
-import { SegmentedControl, ContentSkeleton, Btn } from '@kirocrew/app-sdk/ui';
+import { SegmentedControl, ContentSkeleton } from '@kirocrew/app-sdk/ui';
+import SeanceButton from '../components/SeanceButton';
 
 type ViewMode = 'candlelit' | 'terminal';
 
@@ -193,7 +194,7 @@ export default function BoardView({ slug }: BoardViewProps) {
   return (
     <main aria-label={board.title}>
       {/* Board metadata header */}
-      <header>
+      <header className="seance-board-header">
         <h1>{board.title}</h1>
         {board.theme_prompt && (
           <p>
@@ -212,36 +213,36 @@ export default function BoardView({ slug }: BoardViewProps) {
         {role.is_creator && status !== 'closed' && role.visibility && (
           <p>
             <strong>Table is {role.visibility === 'public' ? 'public' : 'private'}.</strong>{' '}
-            <Btn
+            <SeanceButton
               type="button"
-              className="seance-btn"
+             
               disabled={busy}
               onClick={() => void toggleVisibility(role.visibility === 'public' ? 'private' : 'public')}
             >
               {role.visibility === 'public' ? 'Make private' : 'Make public'}
-            </Btn>
+            </SeanceButton>
           </p>
         )}
         {canJoin(facts, role) && (
-          <Btn primary className="seance-btn-primary" disabled={busy} aria-busy={busy} onClick={() => void tableAction('join')}>
+          <SeanceButton primary disabled={busy} aria-busy={busy} onClick={() => void tableAction('join')}>
             Join Table
-          </Btn>
+          </SeanceButton>
         )}
         {canSnuff(facts, role) &&
           (confirmingSnuff ? (
             <div role="alertdialog" aria-label="Confirm snuffing the candle">
               <p>Snuff the candle? The Medium will speak a last epilogue and the table closes for good.</p>
-              <Btn primary className="seance-btn-primary" disabled={busy} aria-busy={busy} onClick={() => void tableAction('close')}>
+              <SeanceButton primary disabled={busy} aria-busy={busy} onClick={() => void tableAction('close')}>
                 Yes, snuff it
-              </Btn>{' '}
-              <Btn className="seance-btn" disabled={busy} onClick={() => setConfirmingSnuff(false)}>
+              </SeanceButton>{' '}
+              <SeanceButton disabled={busy} onClick={() => setConfirmingSnuff(false)}>
                 Keep it burning
-              </Btn>
+              </SeanceButton>
             </div>
           ) : (
-            <Btn className="seance-btn" disabled={busy} onClick={() => setConfirmingSnuff(true)} aria-label="Snuff Candle (end session)">
+            <SeanceButton disabled={busy} onClick={() => setConfirmingSnuff(true)} aria-label="Snuff Candle (end session)">
               🕯 Snuff Candle
-            </Btn>
+            </SeanceButton>
           ))}
         {status === 'closed' && (
           <p role="status">The candle is out. This séance is over; the story remains to be read.</p>

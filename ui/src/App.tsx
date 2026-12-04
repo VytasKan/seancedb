@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import type React from 'react'
 import { useAppApi } from '@kirocrew/app-sdk'
-import { PageHeader, Btn } from '@kirocrew/app-sdk/ui'
 import Lobby from './pages/Lobby'
 import BoardView from './pages/BoardView'
 import useSession from './lib/useSession'
 import { setApiTransport } from './lib/api'
 import './styles/room.css'
+import SeanceButton from './components/SeanceButton'
 
 // Entry point for the SéanceDB Kiro Crew app page.
 // The app has one host route, so Lobby ↔ BoardView switching is local state.
@@ -40,9 +40,9 @@ export default function SeanceDB() {
     body = (
       <>
         <div style={{ marginBottom: '0.75rem' }}>
-          <Btn type="button" className="seance-btn" onClick={() => setOpenSlug(null)}>
+          <SeanceButton type="button" onClick={() => setOpenSlug(null)}>
             ← Back to the boards
-          </Btn>
+          </SeanceButton>
         </div>
         <BoardView slug={openSlug} />
       </>
@@ -52,16 +52,16 @@ export default function SeanceDB() {
   }
 
   return (
+    <div className="seance-app">
     <div className="seance-book">
-      <PageHeader
-        title="SéanceDB"
-        subtitle={
-          session ? `${session.sigil} You sit at the table as ${session.handle}` : 'The spirits are listening…'
-        }
-      />
+      <header className="seance-masthead">
+        <h1>SéanceDB</h1>
+        <p>{session ? `${session.sigil} You sit at the table as ${session.handle}` : 'The spirits are listening…'}</p>
+      </header>
       <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0">
         <div className="seance-room">{body}</div>
       </div>
+    </div>
     </div>
   )
 }

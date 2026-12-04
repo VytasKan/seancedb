@@ -23,9 +23,10 @@ function inlineCss(): Plugin {
       }
       const inject =
         `(()=>{if(typeof document==='undefined')return;` +
-        `const id='seancedb-styles';if(document.getElementById(id))return;` +
-        `const s=document.createElement('style');s.id=id;` +
-        `s.textContent=${JSON.stringify(css)};document.head.appendChild(s);})();\n`
+        // Reuse the tag but always refresh its text, so a newer bundle never keeps stale styles.
+        `const id='seancedb-styles';let s=document.getElementById(id);` +
+        `if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}` +
+        `s.textContent=${JSON.stringify(css)};})();\n`
       for (const chunk of Object.values(bundle)) {
         if (chunk.type === 'chunk' && chunk.isEntry) chunk.code = inject + chunk.code
       }

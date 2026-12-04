@@ -1,6 +1,6 @@
 import type React from 'react';
-import { Btn } from '@kirocrew/app-sdk/ui';
 import type { Legend } from '../lib/useBoards';
+import SeanceButton from './SeanceButton';
 
 export interface LegendCardProps extends Omit<Legend, 'key'> {
   /** Not named `key`: React reserves that prop and never passes it to the component. */
@@ -19,17 +19,17 @@ export default function LegendCard({ legendKey, title, blurb, busy, onStart }: L
       <article aria-label={`Legend: ${title}`}>
         <h3 style={titleStyle}>{title}</h3>
         <p style={blurbStyle}>{blurb}</p>
-        <Btn
+        <SeanceButton
           type="button"
           primary
-          className="seance-btn-primary"
+         
           disabled={busy}
           aria-busy={busy}
           aria-label={`Start the legend ${title} as a new private table`}
           onClick={() => onStart(legendKey)}
         >
           Start this Legend
-        </Btn>
+        </SeanceButton>
       </article>
     </div>
   );

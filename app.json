@@ -1,10 +1,16 @@
 {
   "name": "seancedb",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "displayName": "SéanceDB",
   "description": "A haunted BBS/IRC revival for collaborative storytelling. Start a private séance from a Legend or your own theme, invite friends with a join code, and let an AI medium continue the story in real time.",
   "author": "vytas",
   "iconPath": "assets/icon.png",
+  "heroImageDetail": "assets/banner.png",
+  "screenshots": [
+    "assets/screenshots/screen1.png",
+    "assets/screenshots/screen2.png",
+    "assets/screenshots/screen3.png"
+  ],
   "tags": ["storytelling", "ai", "collaborative", "horror", "hackathon"],
   "agents": ["agents/medium-agent.json"],
   "skills": ["skills/medium-rules"],

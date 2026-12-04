@@ -5,7 +5,8 @@ import LegendCard from '../components/LegendCard';
 import { useBoards } from '../lib/useBoards';
 import type { Legend } from '../lib/useBoards';
 import { apiFetch, codeFromHash, errorFrom } from '../lib/api';
-import { Btn, Input, Card, ContentSkeleton, EmptyState } from '@kirocrew/app-sdk/ui';
+import { Input, Card, ContentSkeleton, EmptyState } from '@kirocrew/app-sdk/ui';
+import SeanceButton from '../components/SeanceButton';
 
 const TITLE_MAX = 200;
 const THEME_MAX = 200;
@@ -53,7 +54,7 @@ function BoardSection({
 const gridStyle: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-  gap: '1rem',
+  gap: '1.25rem',
   listStyle: 'none',
   margin: 0,
   padding: 0,
@@ -302,9 +303,9 @@ export default function Lobby({ onOpenBoard }: LobbyProps = {}) {
                 {formError}
               </p>
             )}
-            <Btn type="submit" primary className="seance-btn-primary" disabled={submitting} aria-busy={submitting}>
+            <SeanceButton type="submit" primary disabled={submitting} aria-busy={submitting}>
               {submitting ? 'Summoning…' : 'Host Séance'}
-            </Btn>
+            </SeanceButton>
           </form>
         </Card>
         </details>
@@ -318,19 +319,23 @@ export default function Lobby({ onOpenBoard }: LobbyProps = {}) {
             void joinWithCode(code);
           }}
         >
-          <label htmlFor="join-code-input">Join Code (for example LANTERN-4271)</label>{' '}
-          <Input
-            id="join-code-input"
-            type="text"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            maxLength={24}
-            autoComplete="off"
-            disabled={joining}
-          />{' '}
-          <Btn type="submit" className="seance-btn" disabled={joining || code.trim() === ''} aria-busy={joining}>
-            Take a seat
-          </Btn>
+          <label htmlFor="join-code-input" style={{ display: 'block', marginBottom: '0.4rem' }}>
+            Join Code (for example LANTERN-4271)
+          </label>
+          <div className="seance-join-row">
+            <Input
+              id="join-code-input"
+              type="text"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              maxLength={24}
+              autoComplete="off"
+              disabled={joining}
+            />
+            <SeanceButton type="submit" primary disabled={joining || code.trim() === ''} aria-busy={joining}>
+              Take a seat
+            </SeanceButton>
+          </div>
         </form>
       </section>
 

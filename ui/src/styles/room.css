@@ -53,33 +53,64 @@
 .seance-field::placeholder {
   color: var(--muted);
 }
-/* Board cards */
-.seance-card-link {
-  /* Aged parchment with dark ink. Fixed colours so it reads the same in any host theme.
-     Ink #2b1d10 on #efe0bd is about 11:1. */
-  display: block;
-  height: 100%;
+/* ── Haunted cards ───────────────────────────────────────────────────────
+   Moonlit mist, dark hollows and bone-white serif type. No images: every
+   wisp is a CSS gradient, so there is nothing to license or load. */
+.seance-book :is(.seance-card-link, .seance-legend-card) {
+  position: relative;
   box-sizing: border-box;
-  padding: 1rem;
-  color: #2b1d10;
+  height: 100%;
+  padding: 1.35rem 1.4rem;
+  color: #d8d2c4;
   text-decoration: none;
   background:
-    radial-gradient(ellipse at 20% 0%, rgba(255, 245, 220, 0.6), transparent 60%),
-    #efe0bd;
-  border: 2px solid #3a2616;
-  border-radius: 6px;
-  box-shadow: inset 0 0 14px rgba(120, 80, 30, 0.15), 0 1px 3px rgba(60, 40, 20, 0.12), 0 4px 12px rgba(60, 40, 20, 0.08);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+    radial-gradient(80% 60% at 88% 0%, rgba(216, 230, 211, 0.1), transparent 65%),
+    radial-gradient(120% 85% at 8% 110%, rgba(124, 158, 132, 0.12), transparent 62%),
+    linear-gradient(160deg, #19171a 0%, #100e10 70%, #0c0b0c 100%);
+  border: 1px solid #3a3733;
+  border-radius: 14px;
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(230, 240, 225, 0.05),
+    inset 0 0 30px rgba(0, 0, 0, 0.28);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
-.seance-card-link:hover {
-  border-color: #8a5a1e;
-  box-shadow: inset 0 0 14px rgba(120, 80, 30, 0.15), 0 2px 6px rgba(60, 40, 20, 0.14), 0 6px 16px rgba(224, 168, 74, 0.2);
+.seance-book :is(.seance-card-link, .seance-legend-card):hover {
+  border-color: #6e7d6c;
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px -10px rgba(0, 0, 0, 0.7),
+    0 0 22px rgba(158, 196, 164, 0.14),
+    inset 0 1px 0 rgba(230, 240, 225, 0.07),
+    inset 0 0 30px rgba(0, 0, 0, 0.25);
 }
-.seance-card-link :is(h3, p, strong, time, span) {
-  color: #2b1d10;
+.seance-book :is(.seance-card-link, .seance-legend-card) h3 {
+  color: #ece5d3;
+  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 14px rgba(184, 214, 183, 0.22);
 }
-.seance-card-link h3 {
-  font-family: Georgia, 'Palatino Linotype', serif;
+.seance-book :is(.seance-card-link, .seance-legend-card) h3::before {
+  content: '\2726';
+  margin-right: 0.55rem;
+  font-size: 0.75em;
+  vertical-align: 0.12em;
+  color: #9db897;
+}
+.seance-book :is(.seance-card-link, .seance-legend-card) :is(p, time, span) {
+  color: #b9b4a8;
+}
+.seance-book :is(.seance-card-link, .seance-legend-card) strong {
+  color: #e2d9c2;
+}
+/* Board cards keep a dried-blood undertone. */
+.seance-card-link {
+  display: block;
+  background:
+    radial-gradient(80% 60% at 88% 0%, rgba(216, 230, 211, 0.09), transparent 65%),
+    radial-gradient(120% 90% at 0% 110%, rgba(127, 29, 29, 0.16), transparent 62%),
+    linear-gradient(160deg, #1a1517 0%, #110d0f 70%, #0c0a0b 100%);
 }
 .seance-card-code {
   margin: 0 0 0.5rem;
@@ -89,24 +120,63 @@
   padding: 0.1rem 0.4rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #2b1d10;
-  background: rgba(58, 38, 22, 0.12);
-  border: 1px dashed #3a2616;
-  border-radius: 3px;
+  color: #d7e4ce;
+  background: rgba(180, 210, 175, 0.08);
+  border: 1px dashed rgba(180, 210, 175, 0.45);
+  border-radius: 4px;
 }
 .seance-card-link:focus-visible {
-  outline: 3px solid #8a5a1e;
+  outline: 2px solid #e0a84a;
   outline-offset: 2px;
 }
-/* Host a Custom Séance disclosure */
+/* Host a Custom Séance disclosure: a centred, auto-width physical button */
+.seance-disclosure {
+  text-align: center;
+}
 .seance-disclosure > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.6rem;
+  list-style: none;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--text-strong, var(--text));
+  letter-spacing: 0.04em;
+  color: #fffbeb;
+  background: linear-gradient(180deg, #241d19 0%, #1a1614 100%);
+  border: 1px solid #4a3a2f;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 230, 190, 0.08);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.seance-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.seance-disclosure > summary::before,
+.seance-disclosure > summary::after {
+  content: '\2726';
+  font-size: 0.7rem;
+  color: #b9812f;
+}
+.seance-disclosure > summary:hover {
+  border-color: #b9812f;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 16px rgba(224, 168, 74, 0.25), inset 0 1px 0 rgba(255, 230, 190, 0.08);
+}
+.seance-disclosure > summary:focus-visible {
+  outline: 2px solid #e0a84a;
+  outline-offset: 3px;
 }
 .seance-disclosure[open] > summary {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+.seance-disclosure > :not(summary) {
+  text-align: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seance-disclosure > summary {
+    transition: none;
+  }
 }
 /* The medium's posts: the one place the candlelight stays. */
 .seance-medium-post {
@@ -408,44 +478,26 @@
   outline: 2px solid var(--term-green);
 }
 
-/* Primary buttons: aged blood red with ivory text (about 10:1), replacing the host's purple. */
-.seance-room .seance-btn-primary {
-  color: #fdf3e3 !important;
-  background: #7a1f1f !important;
-  border: 1px solid #4a1010 !important;
-  font-family: Georgia, 'Palatino Linotype', serif;
-  letter-spacing: 0.02em;
-  box-shadow: inset 0 0 0 1px rgba(253, 243, 227, 0.12);
-}
-.seance-room .seance-btn-primary:hover:not(:disabled) {
-  background: #962a2a !important;
-}
-.seance-room .seance-btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-.seance-room .seance-btn-primary:focus-visible {
-  outline: 2px solid #e0a84a;
-  outline-offset: 2px;
-}
-/* Legend cards: parchment, thicker dark border, like a tarot card. */
+/* Legend cards: a whisper of graveyard violet in the mist. */
 .seance-legend-card {
-  height: 100%;
-  box-sizing: border-box;
-  padding: 1rem;
-  color: #2b1d10;
+  display: flex;
+  flex-direction: column;
   background:
-    radial-gradient(ellipse at 20% 0%, rgba(255, 250, 235, 0.7), transparent 60%),
-    #f6ecd2;
-  border: 3px double #3a2616;
-  border-radius: 8px;
-  box-shadow: inset 0 0 14px rgba(120, 80, 30, 0.12), 0 1px 3px rgba(60, 40, 20, 0.12), 0 4px 12px rgba(60, 40, 20, 0.08);
-}
-.seance-legend-card :is(h3, p) {
-  color: #2b1d10;
+    radial-gradient(80% 60% at 88% 0%, rgba(216, 230, 211, 0.09), transparent 65%),
+    radial-gradient(120% 90% at 0% 110%, rgba(108, 78, 138, 0.16), transparent 62%),
+    linear-gradient(160deg, #18151b 0%, #100e12 70%, #0b0a0c 100%);
 }
 .seance-legend-card h3 {
-  font-family: Georgia, 'Palatino Linotype', serif;
+  font-size: 1.1rem;
+}
+.seance-legend-card article {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.seance-legend-card button {
+  margin-top: auto;
+  align-self: flex-start;
 }
 /* Form placeholders: readable but clearly hints, not values. */
 .seance-room ::placeholder {
@@ -453,53 +505,143 @@
   opacity: 0.7;
 }
 
-/* ── The book: SeanceDB as one warm document inside the Crew shell ─────────
-   Fixed light palette. The host's theme variables are re-pointed inside so that
-   host components (inputs, cards) stay readable even when the shell is dark.
-   Ink #2b1d10 on #fcfbfa is about 15:1. */
+/* ── The shell: no custom background. The host theme shows through, and only
+   the cards and controls carry the haunted styling. ───────────────────── */
+.seance-app {
+  box-sizing: border-box;
+  padding: 0.5rem 1rem 1rem;
+}
 .seance-book {
-  --text: #2b1d10;
-  --text-strong: #1c120a;
-  --muted: #6b5640;
-  --bg: #fffdf8;
-  --bg-elevated: #fffdf8;
-  --card: #fffdf8;
-  --border: #cdbf9f;
-  --accent: #8a2a2a;
   box-sizing: border-box;
   max-width: 64rem;
-  margin: 1rem auto;
+  margin: 0 auto;
   padding: 0.5rem 0 1rem;
   color: var(--text);
-  background: #fcfbfa;
-  border: 1px solid #d9cdb8;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(60, 40, 20, 0.08), 0 6px 20px rgba(60, 40, 20, 0.06);
+}
+.seance-book :is(textarea, select) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.seance-book :is(h1, h2, h3, h4) {
+  color: var(--text-strong, var(--text));
 }
 /* Gothic serif for every heading, including the host PageHeader title. */
 .seance-book :is(h1, h2, h3, h4, [class*='title' i], [class*='Title']),
 .seance-room :is(h1, h2, h3, h4, summary) {
-  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
-  letter-spacing: 0.01em;
-}
-/* Secondary buttons: dark outline, ink text, gentle fill on hover. */
-.seance-room .seance-btn {
-  color: #3a1a12 !important;
-  background: transparent !important;
-  border: 1px solid #5a2a1c !important;
-  font-family: Georgia, 'Palatino Linotype', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
   letter-spacing: 0.02em;
 }
-.seance-room .seance-btn:hover:not(:disabled) {
-  color: #fdf3e3 !important;
-  background: #7a1f1f !important;
-  border-color: #4a1010 !important;
+
+/* ── Buttons (our own <button>, see SeanceButton.tsx) ──────────────────────
+   Primary: deep crimson #7f1d1d, inner shadow, warm glow on hover. */
+.seance-book :is(.seance-btn, .seance-btn-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  font: 500 0.9rem/1.2 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0.02em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
-.seance-room .seance-btn:disabled {
-  opacity: 0.6;
+.seance-book .seance-btn-primary {
+  color: #fef2f2;
+  background: #7f1d1d;
+  border: 1px solid #5c1414;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+.seance-book .seance-btn-primary:hover:not(:disabled) {
+  background: #991b1b;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 15px rgba(185, 28, 28, 0.5);
+}
+.seance-book .seance-btn {
+  color: #f1e6d3;
+  background: #2a1a12;
+  border: 1px solid #4a3224;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.seance-book .seance-btn:hover:not(:disabled) {
+  color: #fef2f2;
+  background: #7f1d1d;
+  border-color: #5c1414;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 15px rgba(185, 28, 28, 0.5);
+}
+.seance-book :is(.seance-btn, .seance-btn-primary):disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
-.seance-room .seance-btn:focus-visible {
-  outline: 2px solid #8a5a1e;
+.seance-book :is(.seance-btn, .seance-btn-primary):focus-visible {
+  outline: 2px solid #e0a84a;
   outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seance-book :is(.seance-btn, .seance-btn-primary) {
+    transition: none;
+  }
+}
+/* Join code row: label above, input and button aligned on one line. */
+.seance-join-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+  max-width: 28rem;
+}
+.seance-join-row > :first-child {
+  flex: 1 1 12rem;
+}
+.seance-join-row input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0.5rem 0.75rem;
+}
+/* ── Masthead and chat header ─────────────────────────────────────────── */
+.seance-masthead {
+  padding: 1.25rem 1.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.seance-masthead h1 {
+  margin: 0;
+  font: 600 1.9rem/1.2 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.03em;
+  color: var(--text-strong, var(--text));
+}
+.seance-masthead p {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.seance-board-header h1 {
+  font: 600 1.6rem/1.25 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.02em;
+  color: var(--text-strong, var(--text));
+}
+.seance-board-header > p {
+  margin: 0.2rem 0;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+  color: var(--text);
+}
+.seance-board-header > p strong {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: #b9812f;
+}
+.seance-board-header {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.seance-board-header :is(.seance-btn, .seance-btn-primary) {
+  margin: 0.25rem 0.25rem 0.25rem 0;
 }

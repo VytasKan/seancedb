@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Btn } from '@kirocrew/app-sdk/ui';
 import { joinLink } from '../lib/api';
+import SeanceButton from './SeanceButton';
 
 export interface JoinCodeBoxProps {
   code: string;
@@ -21,12 +21,12 @@ export default function JoinCodeBox({ code }: JoinCodeBoxProps) {
     <section aria-label="Invite others to this table">
       <p>
         <strong>Join Code:</strong> <code data-testid="join-code">{code}</code>{' '}
-        <Btn type="button" className="seance-btn" onClick={() => void copy(code, 'Join Code')} aria-label="Copy join code">
+        <SeanceButton type="button" onClick={() => void copy(code, 'Join Code')} aria-label="Copy join code">
           Copy code
-        </Btn>{' '}
-        <Btn type="button" className="seance-btn" onClick={() => void copy(joinLink(code), 'Share link')} aria-label="Copy share link">
+        </SeanceButton>{' '}
+        <SeanceButton type="button" onClick={() => void copy(joinLink(code), 'Share link')} aria-label="Copy share link">
           Copy share link
-        </Btn>
+        </SeanceButton>
       </p>
       <p role="status" aria-live="polite">
         {note}
