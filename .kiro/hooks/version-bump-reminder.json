@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Version bump reminder",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "sh .kiro/hooks/check-version-bump.sh"
+      },
+      "description": "At the end of each turn, checks that app.json, ui and server share one version, that behaviour changes come with a version bump, and that committed versions have a git tag.",
+      "enabled": true
+    }
+  ]
+}

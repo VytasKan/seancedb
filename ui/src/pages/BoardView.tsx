@@ -3,7 +3,8 @@ import useBoardSocket, { type Post } from '../lib/useBoardSocket';
 import { useBoard } from '../lib/useBoards';
 import CandelitFeed from '../components/CandelitFeed';
 import TerminalFeed from '../components/TerminalFeed';
-import { apiFetch } from '../lib/api';
+import JoinCodeBox from '../components/JoinCodeBox';
+import { apiFetch, errorFrom } from '../lib/api';
 import {
   canJoin,
   canSnuff,
@@ -15,6 +16,12 @@ import {
 import { SegmentedControl, ContentSkeleton, Btn } from '@kirocrew/app-sdk/ui';
 
 type ViewMode = 'candlelit' | 'terminal';
+
+/** `/me` response: the role plus the table's visibility and, for the host and players, its Join Code. */
+interface ViewerInfo extends ViewerRole {
+  visibility?: 'private' | 'public';
+  join_code?: string | null;
+}
 
 export interface BoardViewProps {
   /** URL slug for the board, e.g. "dark-forest" */
@@ -47,7 +54,7 @@ export default function BoardView({ slug }: BoardViewProps) {
   const { board, loading, error } = useBoard(slug);
 
   // The viewer's seat and creator status (no ids leave the server).
-  const [role, setRole] = useState<ViewerRole>({ is_participant: false, is_creator: false });
+  const [role, setRole] = useState<ViewerInfo>({ is_participant: false, is_creator: false });
   const [tableError, setTableError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmingSnuff, setConfirmingSnuff] = useState(false);
@@ -56,7 +63,7 @@ export default function BoardView({ slug }: BoardViewProps) {
   const loadRole = useCallback(async (): Promise<void> => {
     try {
       const res = await apiFetch(`/boards/${encodeURIComponent(slug)}/me`);
-      if (res.ok) setRole((await res.json()) as ViewerRole);
+      if (res.ok) setRole((await res.json()) as ViewerInfo);
     } catch {
       /* role stays at its safe default: not seated, not creator */
     }
@@ -94,6 +101,22 @@ export default function BoardView({ slug }: BoardViewProps) {
     }
   }
 
+  async function toggleVisibility(next: 'private' | 'public'): Promise<void> {
+    setBusy(true);
+    setTableError(null);
+    try {
+      const res = await apiFetch(`/boards/${encodeURIComponent(slug)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ visibility: next }),
+      });
+      if (!res.ok) setTableError(await errorFrom(res, `The spirits refused (${res.status}).`));
+      else await loadRole();
+    } catch {
+      setTableError('The veil is thick. Try again shortly.');
+    } finally {
+      setBusy(false);
+    }
+  }
   const handleNick = useCallback(async (name: string): Promise<void> => {
     await apiFetch('/sessions/me', {
       method: 'PATCH',
@@ -185,8 +208,22 @@ export default function BoardView({ slug }: BoardViewProps) {
         <p data-testid="table-state">
           <strong>{state}</strong> · {seatsLabel(facts)}
         </p>
+        {role.join_code && status !== 'closed' && <JoinCodeBox code={role.join_code} />}
+        {role.is_creator && status !== 'closed' && role.visibility && (
+          <p>
+            <strong>Table is {role.visibility === 'public' ? 'public' : 'private'}.</strong>{' '}
+            <Btn
+              type="button"
+              className="seance-btn"
+              disabled={busy}
+              onClick={() => void toggleVisibility(role.visibility === 'public' ? 'private' : 'public')}
+            >
+              {role.visibility === 'public' ? 'Make private' : 'Make public'}
+            </Btn>
+          </p>
+        )}
         {canJoin(facts, role) && (
-          <Btn primary disabled={busy} aria-busy={busy} onClick={() => void tableAction('join')}>
+          <Btn primary className="seance-btn-primary" disabled={busy} aria-busy={busy} onClick={() => void tableAction('join')}>
             Join Table
           </Btn>
         )}
@@ -194,15 +231,15 @@ export default function BoardView({ slug }: BoardViewProps) {
           (confirmingSnuff ? (
             <div role="alertdialog" aria-label="Confirm snuffing the candle">
               <p>Snuff the candle? The Medium will speak a last epilogue and the table closes for good.</p>
-              <Btn primary disabled={busy} aria-busy={busy} onClick={() => void tableAction('close')}>
+              <Btn primary className="seance-btn-primary" disabled={busy} aria-busy={busy} onClick={() => void tableAction('close')}>
                 Yes, snuff it
               </Btn>{' '}
-              <Btn disabled={busy} onClick={() => setConfirmingSnuff(false)}>
+              <Btn className="seance-btn" disabled={busy} onClick={() => setConfirmingSnuff(false)}>
                 Keep it burning
               </Btn>
             </div>
           ) : (
-            <Btn disabled={busy} onClick={() => setConfirmingSnuff(true)} aria-label="Snuff Candle (end session)">
+            <Btn className="seance-btn" disabled={busy} onClick={() => setConfirmingSnuff(true)} aria-label="Snuff Candle (end session)">
               🕯 Snuff Candle
             </Btn>
           ))}

@@ -37,3 +37,21 @@ export function resetRateLimit(sessionId: string, boardId: string): void {
   const key = `${sessionId}:${boardId}`;
   windows.delete(key);
 }
+
+// Join-code guessing limit: 10 attempts per session per minute (spec 06-legend-templates Req 3.4).
+const codeWindows: Map<string, number[]> = new Map();
+export function checkJoinCodeLimit(sessionId: string): boolean {
+  const now = Date.now();
+  const recent = (codeWindows.get(sessionId) ?? []).filter((ts) => ts > now - 60_000);
+  if (recent.length >= 10) {
+    codeWindows.set(sessionId, recent);
+    return false;
+  }
+  recent.push(now);
+  codeWindows.set(sessionId, recent);
+  return true;
+}
+/** Test teardown only. */
+export function resetJoinCodeLimit(sessionId: string): void {
+  codeWindows.delete(sessionId);
+}

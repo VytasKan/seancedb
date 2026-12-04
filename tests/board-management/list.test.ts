@@ -41,11 +41,11 @@ describe('board list required fields', () => {
         const { app, db } = makeApp();
         try {
           for (const b of boards) {
-            const created = await request(app).post('/api/boards').send(b);
+            const created = await request(app).post('/api/boards').send({ ...b, visibility: 'public' });
             expect(created.status).toBe(201);
           }
 
-          const res = await request(app).get('/api/boards');
+          const res = await request(app).get('/api/boards?scope=public');
           expect(res.status).toBe(200);
           expect(Array.isArray(res.body)).toBe(true);
           expect(res.body).toHaveLength(boards.length);
@@ -97,10 +97,11 @@ describe('board list ordering', () => {
                 created_by: 'WanderingShade',
                 created_at: ts,
                 last_activity_at: ts,
+                visibility: 'public',
               });
             });
 
-            const res = await request(app).get('/api/boards');
+            const res = await request(app).get('/api/boards?scope=public');
             expect(res.status).toBe(200);
             const got = (res.body as { last_activity_at: number }[]).map((b) => b.last_activity_at);
             const expected = [...timestamps].sort((a, b) => b - a);

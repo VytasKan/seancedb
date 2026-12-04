@@ -12,8 +12,10 @@ export interface BoardSummary {
   post_count: number;
   last_activity_at: number;
   status: BoardStatus;
-  max_participants: number;
-  participant_count: number;
+  max_participants?: number;
+  participant_count?: number;
+  is_host?: boolean;
+  join_code?: string | null;
 }
 
 export interface BoardPost {
@@ -40,6 +42,12 @@ export interface BoardDetail {
   posts: BoardPost[];
 }
 
+export interface Legend {
+  key: string;
+  title: string;
+  blurb: string;
+}
+
 export interface UseBoardsResult {
   boards: BoardSummary[];
   loading: boolean;
@@ -52,7 +60,10 @@ export interface UseBoardResult {
   error: unknown;
 }
 
-export function useBoards(): UseBoardsResult {
+export type BoardScope = 'mine' | 'public' | 'archived';
+
+/** Lists one Lobby scope (spec 06). */
+export function useBoards(scope: BoardScope = 'public'): UseBoardsResult {
   const [boards, setBoards] = useState<BoardSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
@@ -61,7 +72,7 @@ export function useBoards(): UseBoardsResult {
     let cancelled = false;
     setLoading(true);
 
-    apiFetch('/boards')
+    apiFetch(`/boards?scope=${scope}`)
       .then((res) => {
         if (!res.ok) throw new Error(`GET /api/boards failed: ${res.status}`);
         return res.json() as Promise<BoardSummary[]>;

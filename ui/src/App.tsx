@@ -40,7 +40,7 @@ export default function SeanceDB() {
     body = (
       <>
         <div style={{ marginBottom: '0.75rem' }}>
-          <Btn type="button" onClick={() => setOpenSlug(null)}>
+          <Btn type="button" className="seance-btn" onClick={() => setOpenSlug(null)}>
             ← Back to the boards
           </Btn>
         </div>
@@ -52,7 +52,7 @@ export default function SeanceDB() {
   }
 
   return (
-    <>
+    <div className="seance-book">
       <PageHeader
         title="SéanceDB"
         subtitle={
@@ -62,6 +62,6 @@ export default function SeanceDB() {
       <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0">
         <div className="seance-room">{body}</div>
       </div>
-    </>
+    </div>
   )
 }

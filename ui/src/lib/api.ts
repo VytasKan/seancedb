@@ -94,3 +94,30 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
     throw err;
   }
 }
+
+/** Reads `{ error }` from a failed response, falling back to `fallback`. */
+export async function errorFrom(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = (await res.json()) as { error?: string };
+    if (body.error) return body.error;
+  } catch {
+    /* keep fallback */
+  }
+  return fallback;
+}
+
+/** Share link for a Join Code. The Lobby reads it on load (`#/join/CODE`). */
+export function joinLink(code: string, base: string = typeof location !== 'undefined' ? location.href : ''): string {
+  return `${base.split('#')[0]}#/join/${encodeURIComponent(code)}`;
+}
+
+/** Extracts a Join Code from a `#/join/CODE` hash, or null. */
+export function codeFromHash(hash: string): string | null {
+  const m = /^#\/join\/([^/?#]+)$/.exec(hash);
+  if (!m) return null;
+  try {
+    return decodeURIComponent(m[1]);
+  } catch {
+    return null;
+  }
+}

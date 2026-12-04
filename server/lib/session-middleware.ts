@@ -108,3 +108,16 @@ export function makeRequireSession(db: Database.Database) {
     next();
   };
 }
+
+/** Like `makeRequireSession` but continues without a session instead of returning 401. */
+export function makeOptionalSession(db: Database.Database) {
+  return async function optionalSession(
+    req: Request,
+    _res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    const session = await resolveSession(req, db);
+    if (session) req.session = { id: session.id, handle: session.handle, sigil: session.sigil };
+    next();
+  };
+}

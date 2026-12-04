@@ -1,6 +1,6 @@
 # SeanceDB
 
-A haunted BBS/IRC revival for collaborative storytelling. Create themed boards, post story fragments in real time, and let AI mediums continue the narrative.
+A haunted BBS/IRC revival for collaborative storytelling. Start a private séance from a Legend or your own theme, invite friends with a join code, and let an AI medium continue the story in real time.
 
 ## What it is
 

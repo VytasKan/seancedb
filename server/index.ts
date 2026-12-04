@@ -5,9 +5,10 @@ import Database from 'better-sqlite3'
 import { initSchema } from './db/schema.js'
 import { makeSessionsRouter } from './routes/sessions.js'
 import { makeBoardsRouter } from './routes/boards.js'
+import { makeLegendsRouter } from './routes/legends.js'
 import { makePostsRouter } from './routes/posts.js'
 import { configureMedium, triggerMedium } from './medium/orchestrator.js'
-import { makeRequireSession } from './lib/session-middleware.js'
+import { makeOptionalSession, makeRequireSession } from './lib/session-middleware.js'
 import { makeProxyAuth } from './lib/proxy-auth.js'
 import type { RawBodyRequest } from './lib/proxy-auth.js'
 import { makeEventsRouter } from './realtime/sse.js'
@@ -80,7 +81,11 @@ app.get('/health', (_req, res) => {
 
 app.use('/api', makeSessionsRouter(db))
 
-app.use('/api', makeBoardsRouter(db, makeRequireSession(db)))
+app.use(
+  '/api',
+  makeBoardsRouter(db, makeRequireSession(db), undefined, undefined, makeOptionalSession(db)),
+)
+app.use('/api', makeLegendsRouter(db, makeRequireSession(db)))
 
 app.use('/api', makePostsRouter(db, makeRequireSession(db), triggerMedium))
 app.use('/api', makeEventsRouter(db, makeRequireSession(db)))

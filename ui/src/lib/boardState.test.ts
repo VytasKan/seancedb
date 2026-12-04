@@ -22,7 +22,7 @@ describe('displayState', () => {
 });
 
 describe('seatsLabel', () => {
-  it('reads as text', () => expect(seatsLabel(t('open', 2))).toBe('2 of 4 seats taken'));
+  it('reads as text', () => expect(seatsLabel(t('open', 2))).toBe('2 of 4 seats filled'));
 });
 
 describe('canJoin', () => {
@@ -50,5 +50,19 @@ describe('composerLock', () => {
     expect(composerLock(t('closed', 1), creator)).toMatch(/candle is out/);
     expect(composerLock(t('open', 0), guest)).toMatch(/Join the table/);
     expect(composerLock(t('in_progress', 1), seated)).toBeNull();
+  });
+});
+
+describe('seatsLabel defaults (spec 06 Req 7.2)', () => {
+  it('reads "N of M seats filled"', async () => {
+    const { seatsLabel } = await import('./boardState');
+    expect(seatsLabel({ participant_count: 2, max_participants: 4 })).toBe('2 of 4 seats filled');
+  });
+  it('falls back to 1 of 4 when counts are missing or invalid, never "undefined"', async () => {
+    const { seatsLabel } = await import('./boardState');
+    for (const t of [{}, { participant_count: undefined, max_participants: undefined }, { participant_count: NaN, max_participants: 0 }, { participant_count: null, max_participants: null }]) {
+      expect(seatsLabel(t)).toBe('1 of 4 seats filled');
+    }
+    expect(seatsLabel({ participant_count: 3 })).toBe('3 of 4 seats filled');
   });
 });

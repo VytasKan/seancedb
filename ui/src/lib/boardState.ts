@@ -18,9 +18,24 @@ export function displayState(t: TableFacts): DisplayState {
   return 'Open';
 }
 
-/** e.g. "2 of 4 seats taken". Text, so state never depends on colour alone. */
-export function seatsLabel(t: Pick<TableFacts, 'max_participants' | 'participant_count'>): string {
-  return `${t.participant_count} of ${t.max_participants} seats taken`;
+/** Seat counts a legacy or partial API row may lack. Missing means the Host's seat of the default four. */
+export const DEFAULT_SEATS = { participant_count: 1, max_participants: 4 } as const;
+
+export function seatCounts(t: {
+  participant_count?: number | null;
+  max_participants?: number | null;
+}): { participant_count: number; max_participants: number } {
+  const ok = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+  return {
+    participant_count: ok(t.participant_count) ? t.participant_count : DEFAULT_SEATS.participant_count,
+    max_participants: ok(t.max_participants) && t.max_participants >= 1 ? t.max_participants : DEFAULT_SEATS.max_participants,
+  };
+}
+
+/** e.g. "2 of 4 seats filled". Text, so state never depends on colour alone. */
+export function seatsLabel(t: { participant_count?: number | null; max_participants?: number | null }): string {
+  const { participant_count, max_participants } = seatCounts(t);
+  return `${participant_count} of ${max_participants} seats filled`;
 }
 
 export interface ViewerRole {

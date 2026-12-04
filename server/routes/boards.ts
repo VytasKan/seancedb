@@ -10,11 +10,15 @@ import {
   isBoardCreator,
   isParticipant,
   joinBoard,
-  listBoards,
+  findBoardByJoinCode,
+  listBoardsForScope,
   listParticipants,
+  setVisibility,
   MAX_PARTICIPANTS_LIMIT,
 } from '../db/schema.js';
-import type { Board, Post } from '../db/schema.js';
+import type { Board, BoardScope, BoardVisibility, Post } from '../db/schema.js';
+import { generateJoinCode, normaliseJoinCode } from '../lib/join-code.js';
+import { checkJoinCodeLimit } from '../realtime/rate-limiter.js';
 import { generateOpeningPost } from '../medium/opening-post.js';
 import { triggerEpilogue } from '../medium/orchestrator.js';
 import { broadcastToBoard } from '../realtime/broadcast.js';
@@ -29,8 +33,10 @@ const MAX_SLUG_RETRIES = 5;
 const SUFFIX_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
 /** Drops `created_by_session`: a session id is a bearer token and must never leave the server. */
-function publicBoard<T extends { created_by_session?: unknown }>(board: T): Omit<T, 'created_by_session'> {
-  const { created_by_session: _omit, ...rest } = board;
+function publicBoard<T extends { created_by_session?: unknown; join_code?: unknown }>(
+  board: T,
+): Omit<T, 'created_by_session' | 'join_code'> {
+  const { created_by_session: _omit, join_code: _code, ...rest } = board;
   return rest;
 }
 
@@ -43,13 +49,13 @@ export function slugify(title: string): string {
   return slug || 'board';
 }
 
-function randomSuffix(): string {
+export function randomSuffix(): string {
   let out = '';
   for (let i = 0; i < 6; i++) out += SUFFIX_CHARS[randomInt(SUFFIX_CHARS.length)];
   return out;
 }
 
-function isUniqueViolation(err: unknown): boolean {
+export function isUniqueViolation(err: unknown): boolean {
   return (
     typeof err === 'object' &&
     err !== null &&
@@ -57,7 +63,7 @@ function isUniqueViolation(err: unknown): boolean {
   );
 }
 
-function validateBody(body: unknown): { error: string } | { value: { title: string; theme_prompt: string; medium_persona: string; max_participants: number } } {
+function validateBody(body: unknown): { error: string } | { value: { title: string; theme_prompt: string; medium_persona: string; max_participants: number; visibility: BoardVisibility } } {
   const b = (body ?? {}) as Record<string, unknown>;
   const { title, theme_prompt, medium_persona } = b;
   if (typeof title !== 'string' || title.length < 1 || title.length > MAX_TITLE) {
@@ -77,7 +83,14 @@ function validateBody(body: unknown): { error: string } | { value: { title: stri
     }
     max_participants = m;
   }
-  return { value: { title, theme_prompt, medium_persona, max_participants } };
+  let visibility: BoardVisibility = 'private';
+  if (b.visibility !== undefined) {
+    if (b.visibility !== 'private' && b.visibility !== 'public') {
+      return { error: "visibility must be 'private' or 'public'" };
+    }
+    visibility = b.visibility;
+  }
+  return { value: { title, theme_prompt, medium_persona, max_participants, visibility } };
 }
 
 /**
@@ -89,6 +102,8 @@ export function makeBoardsRouter(
   requireSession: RequestHandler,
   generateOpening: GenerateOpeningPost = generateOpeningPost,
   requestEpilogue: RequestEpilogue = triggerEpilogue,
+  /** Attaches `req.session` when present but never rejects (public Lobby reads). */
+  optionalSession: RequestHandler = (_req, _res, next) => next(),
 ): Router {
   const router = Router();
 
@@ -104,14 +119,16 @@ export function makeBoardsRouter(
       res.status(400).json({ error: parsed.error });
       return;
     }
-    const { title, theme_prompt, medium_persona, max_participants } = parsed.value;
+    const { title, theme_prompt, medium_persona, max_participants, visibility } = parsed.value;
 
     const baseSlug = slugify(title);
     const now = Date.now();
     let board: Board | null = null;
 
+    let joinCode = '';
     for (let attempt = 0; attempt <= MAX_SLUG_RETRIES; attempt++) {
       const slug = attempt === 0 ? baseSlug : `${baseSlug}-${randomSuffix()}`;
+      joinCode = generateJoinCode('SEANCE');
       try {
         board = insertBoard(db, {
           id: randomUUID(),
@@ -124,6 +141,8 @@ export function makeBoardsRouter(
           last_activity_at: now,
           max_participants,
           created_by_session: session.id,
+          visibility,
+          join_code: joinCode,
         });
         break;
       } catch (err) {
@@ -141,7 +160,7 @@ export function makeBoardsRouter(
 
     // The Medium opens when the first participant joins, not at creation
     // (spec 05-session-table, Requirement 3.2).
-    res.status(201).json({ board: publicBoard(board), opening_post: null });
+    res.status(201).json({ board: publicBoard(board), join_code: joinCode, opening_post: null });
   });
 
   router.post('/boards/:slug/join', requireSession, (req, res) => {
@@ -216,8 +235,91 @@ export function makeBoardsRouter(
     }
   });
 
-  router.get('/boards', (_req, res) => {
-    res.status(200).json(listBoards(db));
+  // Join by code (spec 06 Req 3.3). Uniform 404 for unknown codes and closed tables the caller is not part of.
+  router.post('/boards/join-code', requireSession, (req, res) => {
+    const session = req.session;
+    if (!session) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    if (!checkJoinCodeLimit(session.id)) {
+      res.status(429).json({ error: 'Too many attempts. Wait a minute and try again.' });
+      return;
+    }
+    const code = normaliseJoinCode((req.body as { code?: unknown } | undefined)?.code);
+    const found = code ? findBoardByJoinCode(db, code) : null;
+    if (!found || (found.status === 'closed' && !isParticipant(db, found.id, session.id))) {
+      res.status(404).json({ error: 'No table answers to that code' });
+      return;
+    }
+    if (found.status === 'closed') {
+      res.status(200).json({ slug: found.slug });
+      return;
+    }
+    const result = joinBoard(db, found.id, session, Date.now());
+    if (!result.ok) {
+      if (result.reason === 'full') res.status(409).json({ error: 'Table is full' });
+      else res.status(404).json({ error: 'No table answers to that code' });
+      return;
+    }
+    res.status(200).json({ slug: found.slug });
+    const board = getBoardBySlug(db, found.slug)!;
+    if (result.joined) {
+      broadcastToBoard(board.id, {
+        type: 'PARTICIPANT_JOINED',
+        handle: session.handle,
+        participant_count: board.participant_count,
+        status: board.status,
+      });
+    }
+    if (result.firstJoin) {
+      try {
+        Promise.resolve(generateOpening(board)).catch(() => {});
+      } catch {
+        // swallow
+      }
+    }
+  });
+  router.patch('/boards/:slug', requireSession, (req, res) => {
+    const session = req.session;
+    if (!session) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    const board = getBoardBySlug(db, req.params.slug);
+    if (!board) {
+      res.status(404).json({ error: 'Board not found' });
+      return;
+    }
+    if (!isBoardCreator(board, session)) {
+      res.status(403).json({ error: 'Only the host may change visibility' });
+      return;
+    }
+    const v = (req.body as { visibility?: unknown } | undefined)?.visibility;
+    if (v !== 'private' && v !== 'public') {
+      res.status(400).json({ error: "visibility must be 'private' or 'public'" });
+      return;
+    }
+    if (board.status === 'closed') {
+      res.status(409).json({ error: 'Table is closed' });
+      return;
+    }
+    setVisibility(db, board.id, v);
+    res.status(200).json({ visibility: v });
+  });
+  // Lobby lists (spec 06 Req 5). No scope means `public`, never every board.
+  router.get('/boards', optionalSession, (req, res) => {
+    const raw = req.query.scope;
+    const scope = (raw === undefined ? 'public' : raw) as BoardScope;
+    if (scope !== 'mine' && scope !== 'public' && scope !== 'archived') {
+      res.status(400).json({ error: 'scope must be mine, public or archived' });
+      return;
+    }
+    if (scope !== 'public' && !req.session) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    res.status(200).json(listBoardsForScope(db, scope, req.session?.id ?? null));
   });
 
   router.get('/boards/:slug', (req, res) => {
@@ -241,9 +343,14 @@ export function makeBoardsRouter(
       res.status(404).json({ error: 'Board not found' });
       return;
     }
+    const participant = isParticipant(db, board.id, session.id);
+    const creator = isBoardCreator(board, session);
     res.status(200).json({
-      is_participant: isParticipant(db, board.id, session.id),
-      is_creator: isBoardCreator(board, session),
+      is_participant: participant,
+      is_creator: creator,
+      visibility: board.visibility,
+      // The code is a capability: only the Host and seated players see it (spec 06 Req 3.5).
+      join_code: participant || creator ? board.join_code : null,
     });
   });
 

@@ -151,9 +151,9 @@ describe('POST /boards/:slug/close', () => {
 describe('GET /boards', () => {
   it('includes status, max_participants and participant_count', async () => {
     const { app, db } = makeApp();
-    mk(db);
+    mk(db, { visibility: 'public' });
     joinBoard(db, 'b1', GUEST, 2);
-    const res = await request(app).get('/api/boards');
+    const res = await request(app).get('/api/boards?scope=public');
     expect(res.body[0]).toMatchObject({ status: 'in_progress', max_participants: 4, participant_count: 1 });
   });
 });
@@ -167,9 +167,9 @@ describe('viewer role and secrecy', () => {
     const created = await request(app).post('/api/boards').send({ title: 'x', theme_prompt: 'y', medium_persona: 'z' });
     expect(JSON.stringify(created.body)).not.toContain(CREATOR.id);
 
-    expect((await request(app).get('/api/boards/table/me')).body).toEqual({ is_participant: false, is_creator: true });
+    expect((await request(app).get('/api/boards/table/me')).body).toMatchObject({ is_participant: false, is_creator: true });
     await request(app).post('/api/boards/table/join').set('x-as', 'guest');
-    expect((await request(app).get('/api/boards/table/me').set('x-as', 'guest')).body).toEqual({
+    expect((await request(app).get('/api/boards/table/me').set('x-as', 'guest')).body).toMatchObject({
       is_participant: true, is_creator: false,
     });
   });

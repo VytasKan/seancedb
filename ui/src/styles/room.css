@@ -55,19 +55,58 @@
 }
 /* Board cards */
 .seance-card-link {
+  /* Aged parchment with dark ink. Fixed colours so it reads the same in any host theme.
+     Ink #2b1d10 on #efe0bd is about 11:1. */
   display: block;
   height: 100%;
   box-sizing: border-box;
   padding: 1rem;
-  color: var(--text);
+  color: #2b1d10;
   text-decoration: none;
-  background: var(--card, var(--bg-elevated));
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  transition: border-color 150ms ease;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 245, 220, 0.6), transparent 60%),
+    #efe0bd;
+  border: 2px solid #3a2616;
+  border-radius: 6px;
+  box-shadow: inset 0 0 14px rgba(120, 80, 30, 0.15), 0 1px 3px rgba(60, 40, 20, 0.12), 0 4px 12px rgba(60, 40, 20, 0.08);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .seance-card-link:hover {
-  border-color: var(--accent);
+  border-color: #8a5a1e;
+  box-shadow: inset 0 0 14px rgba(120, 80, 30, 0.15), 0 2px 6px rgba(60, 40, 20, 0.14), 0 6px 16px rgba(224, 168, 74, 0.2);
+}
+.seance-card-link :is(h3, p, strong, time, span) {
+  color: #2b1d10;
+}
+.seance-card-link h3 {
+  font-family: Georgia, 'Palatino Linotype', serif;
+}
+.seance-card-code {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+}
+.seance-card-code code {
+  padding: 0.1rem 0.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #2b1d10;
+  background: rgba(58, 38, 22, 0.12);
+  border: 1px dashed #3a2616;
+  border-radius: 3px;
+}
+.seance-card-link:focus-visible {
+  outline: 3px solid #8a5a1e;
+  outline-offset: 2px;
+}
+/* Host a Custom Séance disclosure */
+.seance-disclosure > summary {
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-strong, var(--text));
+}
+.seance-disclosure[open] > summary {
+  margin-bottom: 0.75rem;
 }
 /* The medium's posts: the one place the candlelight stays. */
 .seance-medium-post {
@@ -367,4 +406,100 @@
 
 .seance-room .seance-terminal-prompt button:focus-visible {
   outline: 2px solid var(--term-green);
+}
+
+/* Primary buttons: aged blood red with ivory text (about 10:1), replacing the host's purple. */
+.seance-room .seance-btn-primary {
+  color: #fdf3e3 !important;
+  background: #7a1f1f !important;
+  border: 1px solid #4a1010 !important;
+  font-family: Georgia, 'Palatino Linotype', serif;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1px rgba(253, 243, 227, 0.12);
+}
+.seance-room .seance-btn-primary:hover:not(:disabled) {
+  background: #962a2a !important;
+}
+.seance-room .seance-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.seance-room .seance-btn-primary:focus-visible {
+  outline: 2px solid #e0a84a;
+  outline-offset: 2px;
+}
+/* Legend cards: parchment, thicker dark border, like a tarot card. */
+.seance-legend-card {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+  color: #2b1d10;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 250, 235, 0.7), transparent 60%),
+    #f6ecd2;
+  border: 3px double #3a2616;
+  border-radius: 8px;
+  box-shadow: inset 0 0 14px rgba(120, 80, 30, 0.12), 0 1px 3px rgba(60, 40, 20, 0.12), 0 4px 12px rgba(60, 40, 20, 0.08);
+}
+.seance-legend-card :is(h3, p) {
+  color: #2b1d10;
+}
+.seance-legend-card h3 {
+  font-family: Georgia, 'Palatino Linotype', serif;
+}
+/* Form placeholders: readable but clearly hints, not values. */
+.seance-room ::placeholder {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* ── The book: SeanceDB as one warm document inside the Crew shell ─────────
+   Fixed light palette. The host's theme variables are re-pointed inside so that
+   host components (inputs, cards) stay readable even when the shell is dark.
+   Ink #2b1d10 on #fcfbfa is about 15:1. */
+.seance-book {
+  --text: #2b1d10;
+  --text-strong: #1c120a;
+  --muted: #6b5640;
+  --bg: #fffdf8;
+  --bg-elevated: #fffdf8;
+  --card: #fffdf8;
+  --border: #cdbf9f;
+  --accent: #8a2a2a;
+  box-sizing: border-box;
+  max-width: 64rem;
+  margin: 1rem auto;
+  padding: 0.5rem 0 1rem;
+  color: var(--text);
+  background: #fcfbfa;
+  border: 1px solid #d9cdb8;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(60, 40, 20, 0.08), 0 6px 20px rgba(60, 40, 20, 0.06);
+}
+/* Gothic serif for every heading, including the host PageHeader title. */
+.seance-book :is(h1, h2, h3, h4, [class*='title' i], [class*='Title']),
+.seance-room :is(h1, h2, h3, h4, summary) {
+  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  letter-spacing: 0.01em;
+}
+/* Secondary buttons: dark outline, ink text, gentle fill on hover. */
+.seance-room .seance-btn {
+  color: #3a1a12 !important;
+  background: transparent !important;
+  border: 1px solid #5a2a1c !important;
+  font-family: Georgia, 'Palatino Linotype', serif;
+  letter-spacing: 0.02em;
+}
+.seance-room .seance-btn:hover:not(:disabled) {
+  color: #fdf3e3 !important;
+  background: #7a1f1f !important;
+  border-color: #4a1010 !important;
+}
+.seance-room .seance-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.seance-room .seance-btn:focus-visible {
+  outline: 2px solid #8a5a1e;
+  outline-offset: 2px;
 }

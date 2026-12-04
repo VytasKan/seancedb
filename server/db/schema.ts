@@ -18,7 +18,11 @@ export interface Board {
   max_participants: number;          // spec 05-session-table
   closed_at: number | null;          // Unix ms, set when the candle is snuffed
   created_by_session: string | null; // creator's session id (null on legacy boards)
+  visibility: BoardVisibility;       // spec 06-legend-templates
+  join_code: string | null;          // spec 06-legend-templates; null on legacy boards
 }
+/** Who may find a table in the Lobby. A join code works for both. */
+export type BoardVisibility = 'private' | 'public';
 
 /** Lifecycle status of a board (table). */
 export type BoardStatus = 'open' | 'in_progress' | 'closed';
@@ -26,8 +30,13 @@ export const DEFAULT_MAX_PARTICIPANTS = 4;
 export const MAX_PARTICIPANTS_LIMIT = 8;
 
 /** Input for insertBoard: the session-table fields are optional. */
-export type NewBoard = Omit<Board, 'status' | 'max_participants' | 'closed_at' | 'created_by_session'> &
-  Partial<Pick<Board, 'status' | 'max_participants' | 'closed_at' | 'created_by_session'>>;
+export type NewBoard = Omit<
+  Board,
+  'status' | 'max_participants' | 'closed_at' | 'created_by_session' | 'visibility' | 'join_code'
+> &
+  Partial<
+    Pick<Board, 'status' | 'max_participants' | 'closed_at' | 'created_by_session' | 'visibility' | 'join_code'>
+  >;
 
 /** A session row as stored in SQLite. */
 export interface Session {
@@ -53,6 +62,9 @@ export interface BoardSummary {
   status: BoardStatus;
   max_participants: number;
   participant_count: number;
+  /** Only on `scope=mine` rows (spec 06 Req 7.3). */
+  is_host?: boolean;
+  join_code?: string | null;
 }
 
 /** A board plus its most recent posts, oldest-first. */
@@ -91,13 +103,15 @@ export function insertBoard(db: Database.Database, input: NewBoard): Board {
     max_participants: DEFAULT_MAX_PARTICIPANTS,
     closed_at: null,
     created_by_session: null,
+    visibility: 'private',
+    join_code: null,
     ...input,
   };
   db.prepare(
     `INSERT INTO boards
        (id, slug, title, theme_prompt, medium_persona, created_by, created_at, last_activity_at,
-        status, max_participants, closed_at, created_by_session)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        status, max_participants, closed_at, created_by_session, visibility, join_code)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     row.id,
     row.slug,
@@ -111,8 +125,79 @@ export function insertBoard(db: Database.Database, input: NewBoard): Board {
     row.max_participants,
     row.closed_at,
     row.created_by_session,
+    row.visibility,
+    row.join_code,
   );
   return row;
+}
+// ---------------------------------------------------------------------------
+// Legend tables, join codes, scoped lists: spec 06-legend-templates
+// ---------------------------------------------------------------------------
+/**
+ * Creates a board and seats its Host in one transaction. The board starts
+ * `in_progress`. Throws on a UNIQUE slug or join_code violation so the caller can retry.
+ */
+export function createSeatedBoard(
+  db: Database.Database,
+  input: NewBoard,
+  host: { id: string; handle: string },
+): Board {
+  const tx = db.transaction((): Board => {
+    const board = insertBoard(db, { ...input, status: 'in_progress', created_by_session: host.id });
+    db.prepare(
+      'INSERT INTO board_participants (board_id, session_id, handle, joined_at) VALUES (?, ?, ?, ?)',
+    ).run(board.id, host.id, host.handle, input.created_at);
+    return board;
+  });
+  return tx.immediate();
+}
+export function findBoardByJoinCode(db: Database.Database, code: string): Board | null {
+  const row = db.prepare('SELECT * FROM boards WHERE join_code = ?').get(code) as Board | undefined;
+  return row ?? null;
+}
+export function setVisibility(db: Database.Database, boardId: string, visibility: BoardVisibility): void {
+  db.prepare('UPDATE boards SET visibility = ? WHERE id = ?').run(visibility, boardId);
+}
+export type BoardScope = 'mine' | 'public' | 'archived';
+/**
+ * Lobby lists. `mine`: unclosed tables the session sits at. `public`: unclosed
+ * public tables with a free seat. `archived`: closed tables the session sat at.
+ * `sessionId` is required for `mine` and `archived`.
+ */
+export function listBoardsForScope(
+  db: Database.Database,
+  scope: BoardScope,
+  sessionId: string | null,
+): BoardSummary[] {
+  const where =
+    scope === 'mine'
+      ? `boards.status != 'closed' AND EXISTS (SELECT 1 FROM board_participants m WHERE m.board_id = boards.id AND m.session_id = @sid)`
+      : scope === 'archived'
+        ? `boards.status = 'closed' AND EXISTS (SELECT 1 FROM board_participants m WHERE m.board_id = boards.id AND m.session_id = @sid)`
+        : `boards.status != 'closed' AND boards.visibility = 'public'
+           AND (SELECT COUNT(*) FROM board_participants c WHERE c.board_id = boards.id) < boards.max_participants`;
+  // Only `mine` carries host info; the Join Code goes to the Host alone (spec 06 Req 7.3).
+  const hostCols =
+    scope === 'mine'
+      ? `, (boards.created_by_session = @sid) AS is_host,
+           CASE WHEN boards.created_by_session = @sid THEN boards.join_code END AS join_code`
+      : '';
+  const rows = db
+    .prepare(
+      `SELECT boards.id, boards.slug, boards.title, boards.theme_prompt,
+              boards.medium_persona, boards.last_activity_at,
+              boards.status, boards.max_participants,
+              COUNT(posts.id) AS post_count,
+              (SELECT COUNT(*) FROM board_participants bp WHERE bp.board_id = boards.id)
+                AS participant_count${hostCols}
+       FROM boards
+       LEFT JOIN posts ON posts.board_id = boards.id
+       WHERE ${where}
+       GROUP BY boards.id
+       ORDER BY boards.last_activity_at DESC`,
+    )
+    .all(scope === 'public' ? {} : { sid: sessionId ?? '' }) as (Omit<BoardSummary, 'is_host'> & { is_host?: number })[];
+  return rows.map((r) => (r.is_host === undefined ? r : { ...r, is_host: !!r.is_host })) as BoardSummary[];
 }
 /**
  * Lists all boards, most recently active first. `post_count` is computed
@@ -357,6 +442,15 @@ export function initSchema(db: Database.Database): void {
   }
   if (!cols.has('closed_at')) db.exec('ALTER TABLE boards ADD COLUMN closed_at INTEGER');
   if (!cols.has('created_by_session')) db.exec('ALTER TABLE boards ADD COLUMN created_by_session TEXT');
+  // spec 06-legend-templates: visibility and join codes (additive; legacy rows become private, no code)
+  if (!cols.has('visibility')) {
+    db.exec(
+      `ALTER TABLE boards ADD COLUMN visibility TEXT NOT NULL DEFAULT 'private'
+         CHECK(visibility IN ('private','public'))`,
+    );
+  }
+  if (!cols.has('join_code')) db.exec('ALTER TABLE boards ADD COLUMN join_code TEXT');
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_boards_join_code ON boards(join_code)');
   // spec 04-user-session
   db.exec(`
     CREATE TABLE IF NOT EXISTS sessions (
